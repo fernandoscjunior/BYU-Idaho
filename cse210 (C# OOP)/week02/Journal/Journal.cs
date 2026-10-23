@@ -1,12 +1,6 @@
-using System.IO;
-using System;
-
 public class Journal
 {
-    public Journal()
-    {
-
-    }
+    public Journal() {}
     public void WriteFile(List<string> list, string fileName)
     {
         using (StreamWriter writer = new StreamWriter(fileName))
@@ -15,21 +9,15 @@ public class Journal
             {
                 writer.WriteLine(line);
             }
-
         }
-
         Console.WriteLine("File created succesfully!\n");
     }
-
     public void LoadFile(string chosenFile)
     {   
-        string[] lines = System.IO.File.ReadAllLines(chosenFile);
+        string[] lines = File.ReadAllLines(chosenFile);
         foreach (string line in lines)
         {
             Console.WriteLine("\n" + line);
         }
-
     }
-
 }
-    

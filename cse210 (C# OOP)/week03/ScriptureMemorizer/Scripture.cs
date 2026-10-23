@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 class Scripture
 {
     private ScriptureReference reference;
@@ -12,7 +9,7 @@ class Scripture
         this.verses = new VerseManager(verses);
     }
 
-    // Hide a given number of random words in the scripture.
+    // Hides a given number of random words in the scripture.
     public void HideRandomWords(int count)
     {
         verses.HideRandomWords(count);

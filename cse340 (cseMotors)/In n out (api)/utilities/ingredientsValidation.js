@@ -1,9 +1,9 @@
 const { body } = require("express-validator");
 const validate = {};
 
-/*  **********************************
-  Ingredients Validation Rules
-********************************** */
+/***********************************
+ * Ingredients Validation Rules
+ ***********************************/
 validate.ingredientsRules = () => {
     return [
         body("name").trim().notEmpty().isString(),

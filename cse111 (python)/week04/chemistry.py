@@ -106,6 +106,7 @@ ATOMIC_MASS_INDEX = 1
 # Indexes for inner lists in a symbol_quantity_list
 SYMBOL_INDEX = 0
 QUANTITY_INDEX = 1
+
 def compute_molar_mass(symbol_quantity_list, periodic_table_dict):
     """
     For example, if symbol_quantity_list is [["H", 2], ["O", 1]],
@@ -146,7 +147,5 @@ def main():
     print(f"Molar mass: {total_mass}")
     print(f"Moles : {moles:2f}")
     
-    
-
 if __name__ == "__main__":
     main()

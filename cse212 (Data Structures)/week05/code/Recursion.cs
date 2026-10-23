@@ -1,5 +1,3 @@
-using System.Collections;
-
 public static class Recursion
 {
     /// <summary>
@@ -14,13 +12,12 @@ public static class Recursion
     /// </summary>
     public static int SumSquaresRecursive(int n)
     { 
-        //base case:
+        // Base case:
         if (n == 1)
         {
             return 1;
         }
-
-        return n*n + SumSquaresRecursive(n - 1); //smaller problem
+        return n*n + SumSquaresRecursive(n - 1); // Turns it into a smaller problem
     }
 
     /// <summary>
@@ -44,7 +41,7 @@ public static class Recursion
     /// </summary>
     public static void PermutationsChoose(List<string> results, string letters, int size, string word = "")
     {
-        //base case:
+        // Base case:
         if (word.Length == size)
         {
             results.Add(word);
@@ -54,7 +51,7 @@ public static class Recursion
             for (var i = 0; i < letters.Length; i++)
             {
                 var lettersLeft = letters.Remove(i, 1);
-                // Solve using recursion
+                // Solves using recursion
                 PermutationsChoose(results, lettersLeft, size, word + letters[i]);
             }
         }
@@ -119,7 +116,7 @@ public static class Recursion
         if (remember.ContainsKey(s))
             return remember[s];
 
-        // Solve using recursion
+        // Solving using recursion
         decimal ways = CountWaysToClimb(s - 1, remember) + CountWaysToClimb(s - 2, remember) + CountWaysToClimb(s - 3, remember);
         remember[s] = ways;
         return ways;
@@ -146,7 +143,7 @@ public static class Recursion
             results.Add(pattern);
             return;
         }
-        // Solve using Recursion
+        // Solving using Recursion
         foreach(char c in pattern)
         {
             if (c == '*')

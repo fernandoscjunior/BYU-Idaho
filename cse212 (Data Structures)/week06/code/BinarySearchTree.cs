@@ -1,5 +1,4 @@
 using System.Collections;
-
 public class BinarySearchTree : IEnumerable<int>
 {
     private Node? _root;
@@ -38,7 +37,7 @@ public class BinarySearchTree : IEnumerable<int>
     /// </summary>
     IEnumerator IEnumerable.GetEnumerator()
     {
-        // call the generic version of the method
+        // Calls the generic version of the method
         return GetEnumerator();
     }
 

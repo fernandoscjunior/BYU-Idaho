@@ -1,8 +1,6 @@
 class RunningActivity : Activity
 {
-    public RunningActivity(int minutes, double distance) :base(minutes, distance)
-    {
-    }
+    public RunningActivity(int minutes, double distance) :base(minutes, distance) {}
 
     public override double GetDistance()
     {
@@ -21,6 +19,6 @@ class RunningActivity : Activity
 
     public override void GetSummary()
     {
-        Console.WriteLine($"{date.ToString("d")} Running ({_minutes} min): Distance:{GetDistance()}Km, Speed:{GetSpeed()}Kph, Pace:{GetPace()}min per Km");
+        Console.WriteLine($"{date:d} Running ({_minutes} min): Distance:{GetDistance()}Km, Speed:{GetSpeed()}Kph, Pace:{GetPace()}min per Km");
     }
 }

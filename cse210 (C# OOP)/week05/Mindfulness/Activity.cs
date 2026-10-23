@@ -3,24 +3,19 @@ class Activity
     private string _name;
     private string _description;
     private int _duration;
-
     public Activity(string name, string description)
     {
         _name = name;
         _description = description;
     }
-
     public void SetDuration(int seconds)
     {
         _duration = seconds;
     }
-
     public void DisplayStartingMessage()
     {
         Console.WriteLine($"{_name}\n{_description}\nHow long will it be (in seconds): ");
-
     }
-
     public void DisplayEndingMessage()
     {
         Console.WriteLine("Great job!");
@@ -29,7 +24,6 @@ class Activity
         ShowCountDown(3);
         Console.Clear();
     }
-
     public void ShowSpinner(int seconds)
     {
         List<string> animation = new List<string>();
@@ -55,9 +49,7 @@ class Activity
                 i = 0;
             }
         }
-
     }
-
     public void ShowCountDown(int seconds)
     {
         for (int i = seconds; i > 0; i--)

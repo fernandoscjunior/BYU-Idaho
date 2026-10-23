@@ -1,10 +1,6 @@
 class BikeActivity : Activity
 {
-
-    public BikeActivity(int minutes, double distance) : base(minutes, distance)
-    {
-
-    }
+    public BikeActivity(int minutes, double distance) : base(minutes, distance) {}
     public override double GetSpeed()
     {
         return _distance / _minutes * 60;
@@ -19,5 +15,4 @@ class BikeActivity : Activity
     {
         Console.WriteLine($"{date.ToString("d")} Cycling ({_minutes} min): Distance:{GetDistance()}Km, Speed:{GetSpeed()}Kph, Pace:{GetPace()}min per Km");
     }
-
 }

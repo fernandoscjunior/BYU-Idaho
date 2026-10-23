@@ -3,7 +3,7 @@ const { body, validationResult } = require("express-validator")
 const validate = {}
 const invModel = require("../models/inventory-model")
 
-//Sanitize classification registration
+// Sanitizes classification registration
 validate.registationRules = () => {
   return [
     // firstname is required and must be string
@@ -17,7 +17,7 @@ validate.registationRules = () => {
   ]
 }
 
-//Validate classification registration
+// Validates classification registration
 validate.checkRegData = async (req, res, next) => {
   const { classification_name } = req.body
   let errors = []
@@ -35,7 +35,7 @@ validate.checkRegData = async (req, res, next) => {
   next()
 }
 
-//Sanatize new vehicle registration
+// Sanatizes new vehicle registration
 validate.vehicleRegistationRules = () => {
   return [
     // Classification id is required
@@ -46,22 +46,22 @@ validate.vehicleRegistationRules = () => {
       .isLength({ min: 1 })
       .withMessage("Error in classification."),
 
-    // Maker is required and must be string
+    // Maker is required and must be a string
     body("inv_make")
       .trim()
       .escape()
       .notEmpty()
       .isLength({ min: 3 })
       .isAlpha()
-      .withMessage("Please provide a maker"), 
+      .withMessage("Please provide a maker"),
 
-    // Model is required and must be string
+    // Model is required and must be a string
     body("inv_model")
       .trim()
       .escape()
       .notEmpty()
       .isLength({ min: 3 })
-      .withMessage("Please provide a model"), 
+      .withMessage("Please provide a model"),
 
     // Description is required and must be a string
     body("inv_description")
@@ -89,7 +89,7 @@ validate.vehicleRegistationRules = () => {
       .trim()
       .escape()
       .notEmpty()
-      .isLength({ min : 4 }, { max : 4 })
+      .isLength({ min: 4 }, { max: 4 })
       .isNumeric()
       .withMessage("Please provide a year"),
 
@@ -100,7 +100,7 @@ validate.vehicleRegistationRules = () => {
       .notEmpty()
       .isNumeric()
       .withMessage("Please provide a price"),
-    
+
     // Miles is required and must be a string
     body("inv_miles")
       .trim()
@@ -109,7 +109,7 @@ validate.vehicleRegistationRules = () => {
       .isNumeric()
       .withMessage("Please provide the miles"),
 
-  // Color is required and must be a string
+    // Color is required and must be a string
     body("inv_color")
       .trim()
       .escape()
@@ -130,22 +130,22 @@ validate.vehicleUpdateRules = () => {
       .isLength({ min: 1 })
       .withMessage("Error in classification."),
 
-    // Maker is required and must be string
+    // Maker is required and must be a string
     body("inv_make")
       .trim()
       .escape()
       .notEmpty()
       .isLength({ min: 3 })
       .isAlpha()
-      .withMessage("Please provide a maker"), 
+      .withMessage("Please provide a maker"),
 
-    // Model is required and must be string
+    // Model is required and must be a string
     body("inv_model")
       .trim()
       .escape()
       .notEmpty()
       .isLength({ min: 3 })
-      .withMessage("Please provide a model"), 
+      .withMessage("Please provide a model"),
 
     // Description is required and must be a string
     body("inv_description")
@@ -173,7 +173,7 @@ validate.vehicleUpdateRules = () => {
       .trim()
       .escape()
       .notEmpty()
-      .isLength({ min : 4 }, { max : 4 })
+      .isLength({ min: 4 }, { max: 4 })
       .isNumeric()
       .withMessage("Please provide a year"),
 
@@ -184,7 +184,7 @@ validate.vehicleUpdateRules = () => {
       .notEmpty()
       .isNumeric()
       .withMessage("Please provide a price"),
-    
+
     // Miles is required and must be a string
     body("inv_miles")
       .trim()
@@ -193,27 +193,37 @@ validate.vehicleUpdateRules = () => {
       .isNumeric()
       .withMessage("Please provide the miles"),
 
-  // Color is required and must be a string
+    // Color is required and must be a string
     body("inv_color")
       .trim()
       .escape()
       .notEmpty()
       .isAlpha()
       .withMessage("Please provide a year"),
-    
-  //inv_id must exist
+
+    //inv_id must exist
     body("inv_id")
       .trim()
       .escape()
       .notEmpty()
-      .withMessage("inventory ID not found")
+      .withMessage("inventory ID not found"),
   ]
 }
 
-
-//Validate new vehicle registration
+// Validates new vehicle registration
 validate.checkVehRegData = async (req, res, next) => {
-  const { classification_id, inv_make, inv_model, inv_description, inv_image, inv_thumbnail, inv_year, inv_price, inv_miles, inv_color } = req.body
+  const {
+    classification_id,
+    inv_make,
+    inv_model,
+    inv_description,
+    inv_image,
+    inv_thumbnail,
+    inv_year,
+    inv_price,
+    inv_miles,
+    inv_color,
+  } = req.body
   let errors = []
   let classification = await utilities.getClassifications()
   errors = validationResult(req)
@@ -228,21 +238,33 @@ validate.checkVehRegData = async (req, res, next) => {
       inv_make,
       inv_model,
       inv_description,
-      inv_image, 
+      inv_image,
       inv_thumbnail,
       inv_year,
       inv_price,
       inv_miles,
-      inv_color
+      inv_color,
     })
     return
   }
   next()
 }
 
-//Validate new vehicle update
+// Validates new vehicle update
 validate.checkUpdateData = async (req, res, next) => {
-  const { classification_id, inv_make, inv_model, inv_description, inv_image, inv_thumbnail, inv_year, inv_price, inv_miles, inv_color, inv_id } = req.body
+  const {
+    classification_id,
+    inv_make,
+    inv_model,
+    inv_description,
+    inv_image,
+    inv_thumbnail,
+    inv_year,
+    inv_price,
+    inv_miles,
+    inv_color,
+    inv_id,
+  } = req.body
   let errors = []
   let classification = await utilities.getClassifications()
   const itemName = `${inv_make} ${inv_model}`
@@ -258,13 +280,13 @@ validate.checkUpdateData = async (req, res, next) => {
       inv_make,
       inv_model,
       inv_description,
-      inv_image, 
+      inv_image,
       inv_thumbnail,
       inv_year,
       inv_price,
       inv_miles,
       inv_color,
-      inv_id
+      inv_id,
     })
     return
   }

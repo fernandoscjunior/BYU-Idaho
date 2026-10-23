@@ -21,5 +21,4 @@ class Shape
     {
         return -1;
     }
-
 }

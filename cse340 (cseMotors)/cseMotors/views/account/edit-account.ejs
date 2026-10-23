@@ -22,7 +22,6 @@
         <input type="text" id="last-name" name="account_lastname" required value="<%= locals.user_lastname %>">
         <label for="email">Email:</label>
         <input type="email" id="email" name="account_email" required value="<%= locals.user_email %>">
-
         <input type="hidden" name="account_id" <% if(locals.user_id) { %> value="<%= locals.user_id %>" <% } %>>
         <input type="submit" id="submit" value="Update">
     </form>
@@ -40,7 +39,6 @@
         <input type="password" id="password" name="account_password" 
             pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?!.*\s).{12,}$" 
         required>
-
         <input type="hidden" name="account_id" <% if(locals.user_id) { %> value="<%= locals.user_id %>" <% } %>>
         <input type="submit" id="submit" value="Update">
     </form>

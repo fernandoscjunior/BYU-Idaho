@@ -1,13 +1,11 @@
-using System;
-using System.IO;
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        GoalManager goalManager = new GoalManager();
+        GoalManager goalManager = new();
         goalManager.Start();
 
     }
 } 
 
-//I added a verification in the SimpleGoal and CheckListGoal Classes whenever you will Register that you've already finished it, if you already have done it the program won't let you complete it again.
+// I added a verification in the SimpleGoal and CheckListGoal Classes. Whenever you register that you've already finished a goal, if you already have done it before, the program won't let you complete it again.

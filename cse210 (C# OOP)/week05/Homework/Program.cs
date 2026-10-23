@@ -1,8 +1,7 @@
-using System;
-
+// Learning about Inheritance
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         Assignment assignment = new Assignment("Jerry", "Scriptures");
         Console.WriteLine(assignment.GetSummary());

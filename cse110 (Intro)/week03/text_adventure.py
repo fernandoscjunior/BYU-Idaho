@@ -1,5 +1,5 @@
-# The Multiverse by Elder Costa.
-#I added a question that can change where the game goes and a name option.
+# The Multiverse by Elder Costa (Fernando Costa Jr).
+# I added a question that can change where the game goes and a name option.
 
 name = str(input("What is your name? "))
 season = int(input("What is your favorite season? [1] - Summer\n[2] - Winter\n[3] - Spring\n[4] - Falls"))

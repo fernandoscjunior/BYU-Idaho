@@ -1,26 +1,19 @@
 class Order
 {
-    public Order()
-    {
-    }
-
+    public Order() {}
     private Customer _customer;
     List<Product> _products = new List<Product>();
-
     public void SetCustomer(Customer customer)
     {
         _customer = customer;
     }
-
     public void SetProductList(List<Product> product)
     {
         _products = product;
     }
-
     public int GetShippingCost()
     {
         bool home = _customer.UsaOrNotUsa();
-
 
         if (home == true)
         {
@@ -51,7 +44,6 @@ class Order
         double totalPrice = total + ship;
 
         Console.WriteLine("Total price: $" + totalPrice.ToString("F2"));
-
     }
 
     public void PackingLabel()

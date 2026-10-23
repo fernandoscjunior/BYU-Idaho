@@ -3,10 +3,10 @@ const utilities = require("../utilities/")
 
 const invCont = {}
 
-/* ***************************
- *  Build inventory by classification view
- * ************************** */
-invCont.buildByClassificationId = async function (req, res, next) {
+/****************************************
+ * Build inventory by classification view
+ ****************************************/
+invCont.buildByClassificationId = async function (req, res) {
   const classification_id = req.params.classificationId
   const data = await invModel.getInventoryByClassificationId(classification_id)
   const grid = await utilities.buildClassificationGrid(data)
@@ -20,15 +20,15 @@ invCont.buildByClassificationId = async function (req, res, next) {
   })
 }
 
-//  Build vehicle information by *inventory view?
-invCont.buildVehicle = async function (req, res, next) {
+// Builds vehicle information by *inventory view?
+invCont.buildVehicle = async function (req, res) {
   const inv_id = req.params.inv_id
   const data = await invModel.buildVehicleByInvId(inv_id)
   const card = await utilities.buildVehicleCard(data)
   let nav = await utilities.getNav()
   const vehicleName = data[0].inv_model
   res.render("./inventory/vehicle", {
-    title : vehicleName,
+    title: vehicleName,
     nav,
     card,
     errors: null,
@@ -36,39 +36,37 @@ invCont.buildVehicle = async function (req, res, next) {
   })
 }
 
-//Returns management view when /inv/ is accessed
+// Returns management view when /inv/ is accessed
 invCont.deliverManagement = async function (req, res, next) {
   let nav = await utilities.getNav()
   const classification = await utilities.getClassifications()
   res.render("./inventory/management", {
-    title : "Vehicle Management",
+    title: "Vehicle Management",
     nav,
     classification,
-    errors : null,
+    errors: null,
   })
 }
 
-//Returns add-classification view
-invCont.deliverClassification = async function (req, res, next) {
+// Returns add-classification view
+invCont.deliverClassification = async function (res) {
   let nav = await utilities.getNav()
   res.render("./inventory/add-classification", {
-    title : "Add classification form",
+    title: "Add classification form",
     nav,
-    errors : null,
+    errors: null,
   })
 }
 
-//Registers classification
+// Registers classification
 invCont.registerClassification = async function (req, res) {
   let nav = await utilities.getNav()
   const { classification_name } = req.body
-  const regResult = await invModel.insertClassification(
-    classification_name
-  )
+  const regResult = await invModel.insertClassification(classification_name)
   if (regResult) {
     req.flash(
       "notice",
-      `Congratulations, you have registered ${classification_name}. as a new classification.`
+      `Congratulations, you have registered ${classification_name}. as a new classification.`,
     )
     res.status(201).render("./inventory/add-classification", {
       title: "Add classification form",
@@ -90,25 +88,45 @@ invCont.deliverInventory = async function (req, res, next) {
   let nav = await utilities.getNav()
   let classification = await utilities.getClassifications()
   res.render("./inventory/add-inventory", {
-    title : "Add new vehicle",
+    title: "Add new vehicle",
     nav,
     classification,
-    errors : null,
+    errors: null,
   })
 }
 
-//Registers inventory
+// Registers inventory
 invCont.registerInventory = async function (req, res) {
   let nav = await utilities.getNav()
-  const { classification_id, inv_make, inv_model, inv_description, inv_image, inv_thumbnail, inv_year, inv_price, inv_miles, inv_color } = req.body
+  const {
+    classification_id,
+    inv_make,
+    inv_model,
+    inv_description,
+    inv_image,
+    inv_thumbnail,
+    inv_year,
+    inv_price,
+    inv_miles,
+    inv_color,
+  } = req.body
   let classification = await utilities.getClassifications()
   const regResult = await invModel.insertInventory(
-    classification_id, inv_make, inv_model, inv_description, inv_image, inv_thumbnail, inv_year, inv_price, inv_miles, inv_color
+    classification_id,
+    inv_make,
+    inv_model,
+    inv_description,
+    inv_image,
+    inv_thumbnail,
+    inv_year,
+    inv_price,
+    inv_miles,
+    inv_color,
   )
   if (regResult) {
     req.flash(
       "notice",
-      `Congratulations, you have registered a new vehicle successfully.`
+      `Congratulations, you have registered a new vehicle successfully.`,
     )
     res.status(201).render("./inventory/add-inventory", {
       title: "Add vehicle fom",
@@ -121,13 +139,13 @@ invCont.registerInventory = async function (req, res) {
     res.status(501).render("./inventory/add-inventory", {
       title: "Add vehicle form",
       nav,
-      classification, 
+      classification,
       errors: null,
     })
   }
 }
 
-//Updates inventory
+// Updates inventory
 invCont.updateInventory = async function (req, res, next) {
   let nav = await utilities.getNav()
   const {
@@ -141,7 +159,7 @@ invCont.updateInventory = async function (req, res, next) {
     inv_miles,
     inv_color,
     classification_id,
-    inv_id
+    inv_id,
   } = req.body
   const updateResult = await invModel.updateInventory(
     inv_make,
@@ -154,7 +172,7 @@ invCont.updateInventory = async function (req, res, next) {
     inv_miles,
     inv_color,
     classification_id,
-    inv_id  
+    inv_id,
   )
 
   if (updateResult) {
@@ -166,29 +184,30 @@ invCont.updateInventory = async function (req, res, next) {
     const itemName = `${inv_make} ${inv_model}`
     req.flash("notice", "Sorry, the insert failed.")
     res.status(501).render("inventory/edit-inventory", {
-    title: "Edit " + itemName,
-    nav,
-    classification,
-    errors: null,
-    inv_id,
-    inv_make,
-    inv_model,
-    inv_year,
-    inv_description,
-    inv_image,
-    inv_thumbnail,
-    inv_price,
-    inv_miles,
-    inv_color,
-    classification_id
+      title: "Edit " + itemName,
+      nav,
+      classification,
+      errors: null,
+      inv_id,
+      inv_make,
+      inv_model,
+      inv_year,
+      inv_description,
+      inv_image,
+      inv_thumbnail,
+      inv_price,
+      inv_miles,
+      inv_color,
+      classification_id,
     })
   }
 }
 
-//Return inventory by classification as JSON
+// Returns inventory by classification as JSON
 invCont.getInventoryJSON = async (req, res, next) => {
   const classificationId = parseInt(req.params.classification_id)
-  const inv_data = await invModel.getInventoryByClassificationId(classificationId)
+  const inv_data =
+    await invModel.getInventoryByClassificationId(classificationId)
   if (inv_data[0].inv_id) {
     return res.json(inv_data)
   } else {
@@ -196,7 +215,7 @@ invCont.getInventoryJSON = async (req, res, next) => {
   }
 }
 
-//Return edit inventory view
+// Returns edit inventory view
 invCont.getEditView = async function (req, res, next) {
   const inventory_id = parseInt(req.params.inventory_id)
   let nav = await utilities.getNav()
@@ -218,12 +237,12 @@ invCont.getEditView = async function (req, res, next) {
     inv_price: itemData[0].inv_price,
     inv_miles: itemData[0].inv_miles,
     inv_color: itemData[0].inv_color,
-    classification_id: itemData[0].classification_id
+    classification_id: itemData[0].classification_id,
   })
 }
 
 // Returns view to confirm if delete is wanted
-invCont.getDeleteView = async function(req, res, next) {
+invCont.getDeleteView = async function (req, res, next) {
   const inventory_id = parseInt(req.params.inventory_id)
   let nav = await utilities.getNav()
   const itemData = await invModel.buildVehicleByInvId(inventory_id)
@@ -242,7 +261,7 @@ invCont.getDeleteView = async function(req, res, next) {
   })
 }
 
-//Deletes inventory
+// Deletes inventory
 invCont.deleteInventory = async function (req, res, next) {
   let nav = await utilities.getNav()
   const { inv_id, inv_model, inv_make } = req.body
@@ -256,18 +275,17 @@ invCont.deleteInventory = async function (req, res, next) {
     const itemName = `${inv_make} ${inv_model}`
     req.flash("notice", "Sorry, the delete failed.")
     res.status(501).render("inventory/delete-inventory", {
-    title: "Delete " + itemName,
-    nav,
-    classification,
-    errors: null,
-    inv_id,
-    inv_make,
-    inv_model,
-    inv_year,
-    inv_price,
+      title: "Delete " + itemName,
+      nav,
+      classification,
+      errors: null,
+      inv_id,
+      inv_make,
+      inv_model,
+      inv_year,
+      inv_price,
     })
   }
 }
-
 
 module.exports = invCont

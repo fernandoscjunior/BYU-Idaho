@@ -3,7 +3,6 @@
     --secondary-color:#CE3B4F;
     --accent1-color:#30638E;
     --accent2-color:#000E14;
-
 }
 
 * {
@@ -19,48 +18,43 @@ body {
     background: var(--primary-color);
   }
 
-header {
+header { /*Optimized*/
     display: grid;
     grid-template-columns: 120px auto;
+    & img { 
+      width: 125px;
+      height: auto;
+      padding: 10px;
+    }
+    & nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      background-color: var(--accent1-color);
+      color: var(--primary-color);
+      & ul {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      & li {
+        margin-right: 20px;
+      }
+      & a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+    }
 }
-
-header img {
-    width: 125px;
-    height: auto;
-    padding: 10px;
-}
-
-header nav {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-    background-color: var(--accent1-color);
-    color: var(--primary-color);
-}
-nav ul {
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  nav li {
-    margin-right: 20px;
-  }
-  
-  nav a {
-    color: var(--primary-color);
-    text-decoration: none;
-  }
 
 .contact-info {
     display: flex;
     justify-content: space-between;
     margin: 10px;
 }
-
 
 .employees {
   display: flex;
@@ -71,7 +65,6 @@ nav ul {
   margin-bottom: 10px;
   margin-top: 10px;
 }
-
 
 form {
   width: 650px;
@@ -98,13 +91,15 @@ legend {
   font-size: 1.3em;
 }
 
-label, input, button, select, textarea {
-  font-family: Roboto, Arial, sans-serif;
-}
-
 label {
   text-align: right;
   padding-right: 1rem;
+  font-family: Roboto, Arial, sans-serif;
+
+}
+
+input, button, select, textarea {
+  font-family: Roboto, Arial, sans-serif;
 }
 
 input, select, textarea {
@@ -126,13 +121,12 @@ button {
   border-radius: .5rem;
   padding: .75rem;
   font-size: 1.2rem;
+  & :hover {
+    background-color: var(--accent1-color);
+  }
 }
 
-button:hover {
-  background-color: var(--accent1-color);
-}
-
-footer {
+footer { /*Optimized*/
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -140,23 +134,20 @@ footer {
     justify-content: space-between;
     background-color: var(--accent1-color);
     color: var(--primary-color);
-}
-
-footer p {
-    text-align: center;
-    flex-grow: 1;
-    color: var(--primary-color);
-    text-decoration: none;
-}
-
-footer div {
-    display: flex;
-    gap: 10px;
-}
-
-footer img {
-    width: 25px;
-    height: auto;
+    & p {
+      text-align: center;
+      flex-grow: 1;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    & div {
+      display: flex;
+      gap: 10px;
+    }
+    & img {
+      width: 25px;
+      height: auto;
+    }
 }
 
 iframe {

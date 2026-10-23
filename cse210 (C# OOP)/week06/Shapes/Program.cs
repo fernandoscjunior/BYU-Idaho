@@ -1,7 +1,7 @@
-using System;
+// Learning about polymorphism (using override)
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         List<Shape> shapes = new List<Shape>();
         Circle circle = new Circle("Blue", 5);

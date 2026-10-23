@@ -1,9 +1,10 @@
 # BYU-Idaho
+
 *Bachelor's degree journey*  
 *06/2024 - Present*  
 (It doesn't show in my commit history because I deleted the original repos and put them here)
 
-## This repo contains the projects and assignments from the courses below:
+## This repo contains the projects and assignments from the courses below
 
 WDD130 - Web Fundamentals  
 WDD131 - Dynamic Web Fundamentals  

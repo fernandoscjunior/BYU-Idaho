@@ -5,7 +5,7 @@ let msg = document.querySelector("#msg")
 let statusMsg = document.querySelector(".net-stat")
 const socket = io()
 
-// Adds event listener to all boxes (where player can click) and sends a socket
+// Adds event listener to all boxes (where players can click) and sends a socket
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
     let boxId = box.id

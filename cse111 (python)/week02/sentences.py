@@ -1,3 +1,4 @@
+# Random sentence generator
 from random import choice
 
 def get_determiner(quantity):

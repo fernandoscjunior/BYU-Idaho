@@ -19,21 +19,21 @@ def get_weather(lat, lon):
 
 def get_coordinates(city_name):
     cities_coordinates = {
-    "Tokyo": {"latitude": 35.6762, "longitude": 139.6503},  # Japan
-    "Delhi": {"latitude": 28.6139, "longitude": 77.2090},   # India
-    "Shanghai": {"latitude": 31.2304, "longitude": 121.4737},  # China
-    "Sao Paulo": {"latitude": -23.5505, "longitude": -46.6333},  # Brazil
-    "Mexico City": {"latitude": 19.4326, "longitude": -99.1332},  # Mexico
-    "Dhaka": {"latitude": 23.8103, "longitude": 90.4125},   # Bangladesh
-    "Cairo": {"latitude": 30.0444, "longitude": 31.2357},   # Egypt
-    "Mumbai": {"latitude": 19.0760, "longitude": 72.8777},  # India
-    "Beijing": {"latitude": 39.9042, "longitude": 116.4074},  # China
-    "Osaka": {"latitude": 34.6937, "longitude": 135.5023},  # Japan
-    "Karachi": {"latitude": 24.8607, "longitude": 67.0011},  # Pakistan
-    "Chongqing": {"latitude": 29.5630, "longitude": 106.5516},  # China
-    "Istanbul": {"latitude": 41.0082, "longitude": 28.9784},  # Turkey
+    "Tokyo": {"latitude": 35.6762, "longitude": 139.6503},          # Japan
+    "Delhi": {"latitude": 28.6139, "longitude": 77.2090},           # India
+    "Shanghai": {"latitude": 31.2304, "longitude": 121.4737},       # China
+    "Sao Paulo": {"latitude": -23.5505, "longitude": -46.6333},     # Brazil
+    "Mexico City": {"latitude": 19.4326, "longitude": -99.1332},    # Mexico
+    "Dhaka": {"latitude": 23.8103, "longitude": 90.4125},           # Bangladesh
+    "Cairo": {"latitude": 30.0444, "longitude": 31.2357},           # Egypt
+    "Mumbai": {"latitude": 19.0760, "longitude": 72.8777},          # India
+    "Beijing": {"latitude": 39.9042, "longitude": 116.4074},        # China
+    "Osaka": {"latitude": 34.6937, "longitude": 135.5023},          # Japan
+    "Karachi": {"latitude": 24.8607, "longitude": 67.0011},         # Pakistan
+    "Chongqing": {"latitude": 29.5630, "longitude": 106.5516},      # China
+    "Istanbul": {"latitude": 41.0082, "longitude": 28.9784},        # Turkey
     "Buenos Aires": {"latitude": -34.6037, "longitude": -58.3816},  # Argentina
-    "Kolkata": {"latitude": 22.5726, "longitude": 88.3639},  # India
+    "Kolkata": {"latitude": 22.5726, "longitude": 88.3639},         # India
 }
     city_name = city_name.title()
 
@@ -77,8 +77,6 @@ def show_weather(entry_city, label_city, label_temp):
         
     else:
         label_city.config(text="We don't cover this city yet")
-
-
 
 if __name__ == "__main__":
     main()

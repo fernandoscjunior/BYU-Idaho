@@ -3,21 +3,21 @@ const utilities = require("../utilities/");
 const validate = require("../utilities/employeesValidation");
 const employeesController = require("../controllers/employees");
 
-/***************
- *Employees Collection
- ***************/
+/***********************
+ * Employees Collection
+ ***********************/
 
 router.get(
     "/",
     // #swagger.tags=['Employees']
-    utilities.isAuthenticate("employee"), //TODO STRETCH GOAL: if not manager, only show self
+    utilities.isAuthenticate("employee"), // TODO STRETCH GOAL: if not manager, only show self
     utilities.errorHandler(employeesController.getAllEmployees)
 );
 
 router.get(
     "/:id",
     // #swagger.tags=['Employees']
-    utilities.isAuthenticate("employee"), //TODO STRETCH GOAL: if not manager, only show self
+    utilities.isAuthenticate("employee"), // TODO STRETCH GOAL: if not manager, only show self
     utilities.errorHandler(employeesController.getSingleEmployee)
 );
 
@@ -36,7 +36,6 @@ router.post(
               $address: "123 Spooner St, Springville, IL 12345"
        }
     }*/
-    // utilities.isAuthenticate("manager"), // In the real world, this would be authenticated too.
     validate.employeesRules(),
     utilities.checkingErrors,
     utilities.errorHandler(employeesController.createEmployee)

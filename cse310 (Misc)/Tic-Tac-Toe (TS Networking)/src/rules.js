@@ -9,7 +9,9 @@ const winPatterns = [
     [3, 4, 5],
     [6, 7, 8],
 ];
+
 let boxes = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+
 export function turn(boxId) {
     if (turnO) {
         if (boxes[boxId - 1] != 0) {
@@ -28,6 +30,7 @@ export function turn(boxId) {
         return 2;
     }
 }
+
 export function checkWinner() {
     let hasWin = false;
     for (let pattern of winPatterns) {
@@ -51,6 +54,7 @@ export function checkWinner() {
     }
     return 100;
 }
+
 export function clearAll() {
     turnO = true;
     boxes = [0, 0, 0, 0, 0, 0, 0, 0, 0];

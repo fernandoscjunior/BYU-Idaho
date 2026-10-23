@@ -48,7 +48,6 @@ class CheckListGoal : Goal
         {
             return false;
         }
-
     }
     public override string GetDetailsString()
     {
@@ -58,5 +57,4 @@ class CheckListGoal : Goal
     {
         return $"Checklistgoal:{_shortName}:{_description}:{_points}:{_bonus}:{_target}:{_amountCompleted}";
     }
-
 }

@@ -1,21 +1,16 @@
 class Customer
 {
-    public Customer()
-    {
-    }
+    public Customer() {}
     private string _name;
     private Adress _adress;
-
     public string GetCustomerName()
     {
         return _name;
     }
-
     public void SetCustomerName(string name)
     {
         _name = name;
     }
-
     public string GetAdress()
     {
         string street = _adress.GetStreet();
@@ -26,15 +21,12 @@ class Customer
 
         return adress;
     }
-
     public void SetAdress(Adress adress)
     {
         _adress = adress;
     }
-
     public bool UsaOrNotUsa()
-    {
-        
+    {   
         bool isUs = _adress.IsItUsa();
         return isUs;
     }

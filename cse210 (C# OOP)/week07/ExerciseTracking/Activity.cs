@@ -13,9 +13,7 @@ class Activity
         _distance = distance;
     }
 
-    public virtual void GetSummary()
-    {
-    }
+    public virtual void GetSummary() {}
 
     public virtual double GetDistance()
     {

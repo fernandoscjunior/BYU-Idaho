@@ -3,56 +3,52 @@ class GoalManager
     public int _score = 0;
     private List<Goal> _goals = new List<Goal>();
 
-    public GoalManager()
-    {
-    }
+    public GoalManager() {}
     public void Start()
     {
         int exit = 0;
 
         while (exit != 6)
         {
-            //Console.Clear();
             Console.WriteLine($"You have {_score} points");
             Console.WriteLine("[1] - Create New Goal\n[2] - List Goals\n[3] - Save Goals\n[4] - Load Goals\n[5] - Record Event\n[6] - Quit");
 
             string choice = Console.ReadLine();
             int intChoice = int.Parse(choice);
 
-            if (intChoice == 1)//New goal
+            if (intChoice == 1) // New goal
             {
                 CreateGoal();
             }
-            else if (intChoice == 2)//List goal
+            else if (intChoice == 2) // List goal
             {
                 ListGoalDetails();
             }
-            else if (intChoice == 3)//Save goals
+            else if (intChoice == 3) // Save goals
             {
                 SaveGoals();
             }
-            else if (intChoice == 4)//Load goals
+            else if (intChoice == 4) // Load goals
             {
                 LoadGoals();
             }
-            else if (intChoice == 5)//Record events
+            else if (intChoice == 5) // Record events
             {
                 ListGoalNames();
                 RecordEvent();
             }
-            else if (intChoice == 6)//Quit
+            else if (intChoice == 6) // Quit
             {
                 Console.WriteLine("Seeya...");
                 exit = intChoice;
             }
-            else //User inputs invalid number
+            else // User inputs invalid number
             {
                 Console.WriteLine("Invalid option");
                 Thread.Sleep(3000);
                 Console.Clear();
             }
         }
-
     }
     public void RecordEvent()
     {
@@ -77,7 +73,7 @@ class GoalManager
     {
         Console.Clear();
         int i = 1;
-        string mark = "";
+        string mark;
         foreach (Goal goal in _goals)
         {
             if (goal.IsComplete() == true)
@@ -102,7 +98,7 @@ class GoalManager
         string goalType = Console.ReadLine();
         int goalTypeInt = int.Parse(goalType);
 
-        if (goalTypeInt == 1)     //Simple goal
+        if (goalTypeInt == 1) // Simple goal
         {
             Console.WriteLine("What is the goal? ");
             string goal = Console.ReadLine();
@@ -117,7 +113,7 @@ class GoalManager
             _goals.Add(simpleGoal);
 
         }
-        else if (goalTypeInt == 2)//Eternal goal
+        else if (goalTypeInt == 2) // Eternal goal
         {
             Console.WriteLine("What is the goal? ");
             string goal = Console.ReadLine();
@@ -131,7 +127,7 @@ class GoalManager
             EternalGoal eternalGoal = new EternalGoal(goal, description, points);
             _goals.Add(eternalGoal);
         }
-        else if (goalTypeInt == 3)//Checklist goal
+        else if (goalTypeInt == 3) // Checklist goal
         {
             Console.WriteLine("What is the goal? ");
             string goal = Console.ReadLine();
@@ -153,9 +149,8 @@ class GoalManager
             CheckListGoal checkListGoal = new CheckListGoal(goal, description, ePoints, finishedInt, bonusPointsInt);
 
             _goals.Add(checkListGoal);
-
         }
-        else //invalid input
+        else // Invalid input
         {
             Console.Clear();
             Console.WriteLine("Invalid option");

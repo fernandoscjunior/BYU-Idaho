@@ -1,18 +1,18 @@
-const express = require('express');
+const express = require("express");
 const dns = require("node:dns/promises");
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 const app = express();
-const mongodb = require('./data/database');
-const bodyParser = require('body-parser');
+const mongodb = require("./data/database");
+const bodyParser = require("body-parser");
 const port = process.env.PORT || 3000;
 const swaggerUi = require("swagger-ui-express");
 const swaggerDocument = require("./swagger.json");
-const passport = require('passport');
+const passport = require("passport");
 const session = require("express-session");
 const GithubStrategy = require("passport-github2").Strategy;
 const cors = require("cors");
 
-//Route for swagger documentation
+// Route for swagger documentation
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app
@@ -26,7 +26,7 @@ app
   )
   .use(passport.initialize())
   .use(passport.session())
-  .use((req, res, next) => {
+  .use((res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader(
       "Access-Control-Allow-Headers",
@@ -35,22 +35,22 @@ app
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
     next();
   })
-  .use(cors({ methods: ['GET', 'POST', 'DELETE', 'UPDATE', 'PUT', 'PATCH']}))
-  .use(cors({ origin : '*'}))
+  .use(cors({ methods: ["GET", "POST", "DELETE", "UPDATE", "PUT", "PATCH"] }))
+  .use(cors({ origin: "*" }))
   .use("/", require("./routes"));
 
-
-passport.use(new GithubStrategy({
-  clientID: process.env.GITHUB_CLIENT_ID,
-  clientSecret: process.env.GITHUB_CLIENT_SECRET,
-  callbackURL: process.env.CALLBACK_URL
-}, 
-  function(acessToken, refreshToken, profile, done){
-    //User.findorcreate(( githubId: profile.id), function (err, user){
-    return done(null, profile);
-    //});
-  }
-));
+passport.use(
+  new GithubStrategy(
+    {
+      clientID: process.env.GITHUB_CLIENT_ID,
+      clientSecret: process.env.GITHUB_CLIENT_SECRET,
+      callbackURL: process.env.CALLBACK_URL
+    },
+    function (profile, done) {
+      return done(null, profile);
+    }
+  )
+);
 
 passport.serializeUser((user, done) => {
   return done(null, user);
@@ -60,27 +60,38 @@ passport.deserializeUser((user, done) => {
   return done(null, user);
 });
 
-app.get("/", 
-  (req, res) => {res.send(req.session.user !== undefined ? `Logged in as ${req.session.user.displayName}` : "No user logged in")});
+app.get("/", (req, res) => {
+  res.send(
+    req.session.user !== undefined
+      ? `Logged in as ${req.session.user.displayName}`
+      : "No user logged in"
+  );
+});
 
-app.get('/github/callback', passport.authenticate('github', {
-  failureRedirect: "/api-docs", session: false }),
+app.get(
+  "/github/callback",
+  passport.authenticate("github", {
+    failureRedirect: "/api-docs",
+    session: false
+  }),
   (req, res) => {
     req.session.user = req.user;
-    res.redirect('/');
+    res.redirect("/");
   }
 );
 
-//Easiest way to handle errors
-process.on('uncaughtException', (err, origin) => {
-    console.log(process.stderr.fd, `Caught excession: ${err}\n`+`Exception origin: ${origin}`);
+// Easiest way to handle errors
+process.on("uncaughtException", (err, origin) => {
+  console.log(process.stderr.fd, `Caught excession: ${err}\n` + `Exception origin: ${origin}`);
 });
 
-//shows mongodb is running
+// Shows mongodb is running
 mongodb.initDb((err) => {
-    if(err){
-        console.log(err);
-    } else {
-        app.listen(port, () => {console.log(`Database is running and node is running on port ${port}`)});
-    }
+  if (err) {
+    console.log(err);
+  } else {
+    app.listen(port, () => {
+      console.log(`Database is running and node is running on port ${port}`);
+    });
+  }
 });

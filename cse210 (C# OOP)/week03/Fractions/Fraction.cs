@@ -3,7 +3,7 @@ public class Fraction
     private int _top;
     private int _bottom;
 
-    //Constructors
+    // Constructors
     public Fraction()
     {
         _top = 1;
@@ -20,8 +20,7 @@ public class Fraction
         _bottom = bottom;
     }
 
-
-    //setters and getters
+    // Setters & Getters
 
     public void SetTop(int top)
     {
@@ -43,7 +42,7 @@ public class Fraction
         return _bottom;
     }
 
-    //methods
+    // Methods
 
     public string GetFractionString()
     {
@@ -59,13 +58,10 @@ public class Fraction
         {
             return fractionFinale;
         }
-
     }
-
     public double GetDecimalValue()
     {   
-
-        double division = (double)_top / (double)_bottom;
+        double division = _top / (double)_bottom;
         return division;
     }
 }

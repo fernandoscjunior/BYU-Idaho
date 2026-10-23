@@ -2,7 +2,7 @@
 const Ingredient = require("../models/ingredients");
 const { CastError, DocumentNotFoundError } = require("mongoose").Error;
 
-const getAllIngredients = async (req, res, next) => {
+const getAllIngredients = async (res, next) => {
     try {
         const ingredients = await Ingredient.find();
         if (!ingredients) {

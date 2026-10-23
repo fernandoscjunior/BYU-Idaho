@@ -42,9 +42,9 @@ Util.isAuthenticate = (role) => async (req, res, next) => {
     next();
 };
 
-/* ******************************
- * Check data and return errors or continue
- * ***************************** */
+/*****************************************
+ *Check data and return errors or continue
+ ******************************************/
 Util.checkingErrors = async (req, res, next) => {
     let errors = [];
     errors = validationResult(req);

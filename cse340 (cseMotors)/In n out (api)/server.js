@@ -28,12 +28,12 @@ app.use(
 app.use("/", routes);
 
 //404 Error Handler
-app.use(async (req, res, next) => {
+app.use(async (next) => {
     next({ status: 404, message: "That URL might be incorrect. There's nothing here." });
 });
 
 //Error Handler
-app.use(async (err, req, res, next) => {
+app.use(async (err, res) => {
     //DEBUG
     //console.error(`Error at "${req.originalUrl}": ${err.message}`);
     res.status(err.status || 500).send({
@@ -52,7 +52,7 @@ passport.use(
             clientSecret: process.env.GITHUB_CLIENT_SECRET,
             callbackURL: process.env.CALLBACK_URL
         },
-        function (accessToken, refreshToken, profile, done) {
+        function (profile, done) {
             const user = {
                 id: profile.id,
                 displayName: profile.displayName

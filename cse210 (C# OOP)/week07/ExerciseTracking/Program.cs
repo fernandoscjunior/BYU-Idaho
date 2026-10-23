@@ -1,6 +1,6 @@
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         RunningActivity runningActivity = new RunningActivity(10, 10);
         BikeActivity bikeActivity = new BikeActivity(5, 15);
@@ -15,6 +15,5 @@ class Program
         {
             activity.GetSummary();
         }
-        
     }
 }

@@ -1,9 +1,9 @@
 const { body } = require("express-validator");
 const validate = {};
 
-/*  **********************************
-  Orders Validation Rules
-********************************** */
+/***************************
+ * Orders Validation Rules
+ ***************************/
 validate.ordersRules = () => {
     return [
         body("customerName").trim().notEmpty().isString().isLength({ min: 2 }),

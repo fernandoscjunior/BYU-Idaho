@@ -1,5 +1,5 @@
-#I used append() function to add the words's letters to a list
-
+# Word puzzle game similar to Wordly, the secret variable is the answer
+# I used the append() function to add the words's letters to a list
 
 secret = "future"
 guess = ""
@@ -11,17 +11,16 @@ print("Your hint is", end=" ")
 for i in secret:
     print("_ ", end="")
 
-#try and error loop
+# Try and error loop
 while guess != secret:
-    #guess
+    # Guess
     guess = input()
     guess_n = guess_n + 1
     letter_number = len(guess)  
 
-    #lenght verification
+    # Length verification
     if len(guess) != len(secret):
         print("The number of letters must be the same of the secret word.")
-
 
     resultado = []
 
@@ -42,8 +41,7 @@ while guess != secret:
             resultado.append('_')
             print("_", end=" ")
         
-
-    #endgame check
+    # Endgame check
     if guess == secret:
         print(f"Congratulations you guessed it! You took {guess_n} guesses. ")
     else:

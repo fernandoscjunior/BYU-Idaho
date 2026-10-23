@@ -3,12 +3,12 @@ const { body, validationResult } = require("express-validator")
 const validate = {}
 const accountModel = require("../models/account-model")
 
-/*  **********************************
-*  Registration Data Validation Rules
-* ********************************* */
+/*************************************
+ * Registration Data Validation Rules
+ *************************************/
 validate.registationRules = () => {
   return [
-    // firstname is required and must be string
+    // firstname is required and must be a string
     body("account_firstname")
       .trim()
       .escape()
@@ -16,7 +16,7 @@ validate.registationRules = () => {
       .isLength({ min: 1 })
       .withMessage("Please provide a first name."), // on error this message is sent.
 
-    // lastname is required and must be string
+    // lastname is required and must be a string
     body("account_lastname")
       .trim()
       .escape()
@@ -24,19 +24,19 @@ validate.registationRules = () => {
       .isLength({ min: 2 })
       .withMessage("Please provide a last name."), // on error this message is sent.
 
-    // valid email is required and cannot already exist in the DB
+    // Valid email is required and cannot already exist in the DB
     body("account_email")
       .trim()
       .isEmail()
-      .normalizeEmail() // refer to validator.js docs
+      .normalizeEmail() // Refer to validator.js docs
       .withMessage("A valid email is required.")
       .custom(async (account_email) => {
         const emailExists = await accountModel.checkExistingEmail(account_email)
-        if (emailExists){
+        if (emailExists) {
           throw new Error("Email exists. Please log in or use different email")
         }
       }),
-    // password is required and must be strong password
+    // password is required and must be a strong password
     body("account_password")
       .trim()
       .notEmpty()
@@ -53,7 +53,7 @@ validate.registationRules = () => {
 
 validate.loginRules = () => {
   return [
-    // valid email is required and must already exist in the DB
+    // Valid email is required and must already exist in the DB
     body("account_email")
       .trim()
       .isEmail()
@@ -61,8 +61,10 @@ validate.loginRules = () => {
       .withMessage("A valid email is required.")
       .custom(async (account_email) => {
         const emailExists = await accountModel.checkExistingEmail(account_email)
-        if (!emailExists){
-          throw new Error("Email doesn't exists. Please sign in or use different email")
+        if (!emailExists) {
+          throw new Error(
+            "Email doesn't exists. Please sign in or use different email",
+          )
         }
       }),
 
@@ -77,7 +79,7 @@ validate.loginRules = () => {
         minNumbers: 1,
         minSymbols: 1,
       })
-      .withMessage("Password incorrect.")
+      .withMessage("Password incorrect."),
   ]
 }
 
@@ -103,22 +105,22 @@ validate.updateRules = () => {
       .normalizeEmail()
       .withMessage("A valid email is required.")
       .custom(async (account_email, { req }) => {
-        const userId = req.body.account_id;
-        const currentUser = await accountModel.getAccountById(userId);
+        const userId = req.body.account_id
+        const currentUser = await accountModel.getAccountById(userId)
         if (currentUser && currentUser.account_email === account_email) {
           return
         }
-        const emailExists = await accountModel.checkExistingEmail(account_email);
+        const emailExists = await accountModel.checkExistingEmail(account_email)
         if (emailExists) {
-          throw new Error("Email exists. Please log in or use different email");
+          throw new Error("Email exists. Please log in or use different email")
         }
       }),
-  ];
-};
+  ]
+}
 
 validate.passwordUpdateRules = () => {
   return [
-    // password is required and must be strong password
+    // password is required and must be a strong password
     body("account_password")
       .trim()
       .notEmpty()
@@ -133,9 +135,9 @@ validate.passwordUpdateRules = () => {
   ]
 }
 
-/* ******************************
+/**********************************************************
  * Check data and return errors or continue to registration
- * ***************************** */
+ **********************************************************/
 validate.checkRegData = async (req, res, next) => {
   const { account_firstname, account_lastname, account_email } = req.body
   let errors = []
@@ -156,7 +158,7 @@ validate.checkRegData = async (req, res, next) => {
 }
 
 validate.checkLogData = async (req, res, next) => {
-  const {account_email, account_password} = req.body
+  const { account_email, account_password } = req.body
   let errors = []
   errors = validationResult(req)
   if (!errors.isEmpty()) {
@@ -174,7 +176,7 @@ validate.checkLogData = async (req, res, next) => {
 }
 
 validate.checkUpdData = async (req, res, next) => {
-  const {account_firstname, account_lastname, account_email} = req.body
+  const { account_firstname, account_lastname, account_email } = req.body
   let errors = []
   errors = validationResult(req)
   if (!errors.isEmpty()) {
@@ -185,16 +187,16 @@ validate.checkUpdData = async (req, res, next) => {
       nav,
       account_firstname,
       account_lastname,
-      account_email
+      account_email,
     })
     return
   }
   next()
 }
 
-//Validates password update
+// Validates password update
 validate.checkPasData = async (req, res, next) => {
-  const {account_password} = req.body
+  const { account_password } = req.body
   let errors = []
   errors = validationResult(req)
   if (!errors.isEmpty()) {

@@ -1,8 +1,6 @@
-using System;
-
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         Console.Write("What's your first name?:");
         string first_name = Console.ReadLine();

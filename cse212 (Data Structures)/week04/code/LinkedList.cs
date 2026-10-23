@@ -21,9 +21,9 @@ public class LinkedList : IEnumerable<int>
         // If the list is not empty, then only head will be affected.
         else
         {
-            newNode.Next = _head; // Connect new node to the previous head
+            newNode.Next = _head;  // Connect new node to the previous head
             _head.Prev = newNode; // Connect the previous head to the new node
-            _head = newNode; // Update the head to point to the new node
+            _head = newNode;     // Update the head to point to the new node
         }
     }
 
@@ -47,7 +47,6 @@ public class LinkedList : IEnumerable<int>
         }
     }
 
-
     /// <summary>
     /// Remove the first node (i.e. the head) of the linked list.
     /// </summary>
@@ -69,7 +68,6 @@ public class LinkedList : IEnumerable<int>
             _head = _head.Next; // Update the head to point to the second node
         }
     }
-
 
     /// <summary>
     /// Remove the last node (i.e. the tail) of the linked list.
@@ -116,10 +114,8 @@ public class LinkedList : IEnumerable<int>
                     curr.Next!.Prev = newNode; // Connect node after 'value' to the new node
                     curr.Next = newNode; // Connect the node containing 'value' to the new node
                 }
-
                 return; // We can exit the function after we insert
             }
-
             curr = curr.Next; // Go to the next node to search for 'value'
         }
     }
@@ -147,10 +143,8 @@ public class LinkedList : IEnumerable<int>
                     curr.Next!.Prev = curr.Prev;
                     curr.Prev!.Next = curr.Next;
                 }
-
                 return;
             }
-
             curr = curr.Next;
         }
     }
@@ -177,14 +171,11 @@ public class LinkedList : IEnumerable<int>
                 }
                 else
                 {
-
-                    //Node newNode = new(newValue);
                     InsertAfter(curr.Data, newValue);
                     Remove(curr.Data);
                     
                 }
             }
-
             curr = curr.Next;
         }
     }
@@ -194,7 +185,7 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     IEnumerator IEnumerable.GetEnumerator()
     {
-        // call the generic version of the method
+        // Calls the generic version of the method
         return this.GetEnumerator();
     }
 
@@ -203,10 +194,10 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public IEnumerator<int> GetEnumerator()
     {
-        var curr = _head; // Start at the beginning since this is a forward iteration.
+        var curr = _head; // Starts at the beginning since this is a forward iteration.
         while (curr is not null)
         {
-            yield return curr.Data; // Provide (yield) each item to the user
+            yield return curr.Data; // Provides (yield) each item to the user
             curr = curr.Next; // Go forward in the linked list
         }
     }
@@ -227,18 +218,6 @@ public class LinkedList : IEnumerable<int>
     public override string ToString()
     {
         return "<LinkedList>{" + string.Join(", ", this) + "}";
-    }
-
-    // Just for testing.
-    public Boolean HeadAndTailAreNull()
-    {
-        return _head is null && _tail is null;
-    }
-
-    // Just for testing.
-    public Boolean HeadAndTailAreNotNull()
-    {
-        return _head is not null && _tail is not null;
     }
 }
 

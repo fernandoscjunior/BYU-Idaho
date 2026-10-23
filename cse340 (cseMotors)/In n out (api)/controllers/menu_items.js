@@ -5,7 +5,7 @@ const Menu_item = require("../models/menu");
 const Ingredient = require("../models/ingredients");
 const { CastError, DocumentNotFoundError } = require("mongoose").Error;
 
-const getAllMenu_items = async (req, res, next) => {
+const getAllMenu_items = async (res, next) => {
     try {
         const findQuery = Menu_item.find();
         const menu_items =
@@ -47,7 +47,7 @@ const getSingleMenu_item = async (req, res, next) => {
 const createMenu_item = async (req, res, next) => {
     const { name, price, ingredients } = req.body;
     try {
-        //Before saing the ingredients, we need to verify if the ingredients actually exists in the ingredients collection
+        // Before saing the ingredients, we need to verify if the ingredients actually exists in the ingredients collection
         if (ingredients && ingredients.length > 0) {
             const foundIngredients = await Ingredient.find({
                 _id: { $in: ingredients }

@@ -3,9 +3,9 @@ const utilities = require("../utilities/");
 const validate = require("../utilities/menu_itemsValidation");
 const menu_itemsController = require("../controllers/menu_items");
 
-/***************
- *Menu_items Collection
- ***************/
+/***********************
+ * Menu_items Collection
+ ***********************/
 
 router.get(
     "/",

@@ -4,7 +4,7 @@ const Menu_item = require("../models/menu");
 const Ingredient = require("../models/ingredients");
 const { CastError, DocumentNotFoundError } = require("mongoose").Error;
 
-const getAllOrders = async (req, res, next) => {
+const getAllOrders = async (res, next) => {
     try {
         const findQuery = Order.find();
         const orders =
@@ -47,7 +47,7 @@ const createOrder = async (req, res, next) => {
     const { customerName, subTotal, tax, total, items, customizations, timestamp } = req.body;
     const ingredientsUsed = [];
     try {
-        // Check if there is enough inventory for each menu_item and decrease it's quantity
+        // Checks if there is enough inventory for each menu_item and decrease it's quantity
         for (const itemId of items) {
             const menu_item = await Menu_item.findById(itemId);
             for (const ingredientId of menu_item.ingredients) {

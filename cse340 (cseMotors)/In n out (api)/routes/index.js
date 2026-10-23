@@ -3,7 +3,7 @@ const passport = require("passport");
 const swaggerUi = require("swagger-ui-express");
 const swaggerDocument = require("../swagger.json");
 
-router.get("/", (req, res, next) => {
+router.get("/", (req, res) => {
     res.status(200).send(
         req.session.user !== undefined
             ? `Logged in as ${req.session.user.displayName}`

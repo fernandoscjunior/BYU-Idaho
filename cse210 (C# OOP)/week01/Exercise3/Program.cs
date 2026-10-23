@@ -1,8 +1,6 @@
-using System;
-
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {   
         Random randomGenerator = new Random();
         int intMagicNumber = randomGenerator.Next(1, 100);

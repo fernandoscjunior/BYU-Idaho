@@ -1,36 +1,31 @@
 const mongodb = require("../data/database");
 const ObjectId = require("mongodb").ObjectId;
 
-const getAll = async (req, res) => { 
-  //#swagger.tags=['Pokemon'] 
-  try { 
-    const db = mongodb.getDb().db(); 
-    const lists = await db.collection("pokemon").find().toArray(); 
-    res.setHeader("Content-Type", "application/json"); 
-    res.status(200).json(lists); 
-  } catch (err) { 
-    res.status(400).json({ message: err.message }); 
-  } 
+const getAll = async (res) => {
+  //#swagger.tags=['Pokemon']
+  try {
+    const db = mongodb.getDb().db();
+    const lists = await db.collection("pokemon").find().toArray();
+    res.setHeader("Content-Type", "application/json");
+    res.status(200).json(lists);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
 };
 
 const getSingle = async (req, res) => {
-    //#swagger.tags=['Pokemon']
-    if (!ObjectId.isValid(req.params.id)) {
-      res.status(400).json("Must use a valid Pokémon ID to find the Pokémon");
-    }
-    const pokeId = new ObjectId(req.params.id);
-    try {
-      const result = await mongodb
-      .getDb()
-      .db()
-      .collection("pokemon")
-      .find({ _id: pokeId })
-      .toArray();
-      res.setHeader("Content-Type", "application/json");
-      res.status(200).json(result[0]);
-    } catch (err) {
-        res.status(400).json({ message: err.message }); 
-    }
+  //#swagger.tags=['Pokemon']
+  if (!ObjectId.isValid(req.params.id)) {
+    res.status(400).json("Must use a valid Pokémon ID to find the Pokémon");
+  }
+  const pokeId = new ObjectId(req.params.id);
+  try {
+    const result = await mongodb.getDb().db().collection("pokemon").find({ _id: pokeId }).toArray();
+    res.setHeader("Content-Type", "application/json");
+    res.status(200).json(result[0]);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
 };
 
 const createPkmn = async (req, res) => {
@@ -77,7 +72,8 @@ const updatePkmn = async (req, res) => {
   if (response.modifiedCount > 0) {
     res.status(204).send();
   } else {
-    res.status(500).json(response.error) || "Some error occurred while updating the Pokémon information.";
+    res.status(500).json(response.error) ||
+      "Some error occurred while updating the Pokémon information.";
   }
 };
 

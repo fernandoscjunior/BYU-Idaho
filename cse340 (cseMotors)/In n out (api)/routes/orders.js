@@ -3,9 +3,9 @@ const utilities = require("../utilities/");
 const validate = require("../utilities/ordersValidation");
 const ordersController = require("../controllers/orders");
 
-/***************
- *Orders Collection
- ***************/
+/********************
+ * Orders Collection
+ ********************/
 
 router.get(
     "/",

@@ -1,15 +1,14 @@
-#Author: Elder Costa © 2025
-#Description: A shopping cart application
-#Showing creativity: I added an option to pay the total amount, 
-#by doing so the items are removed and the the final price is reseted
+# Author: Elder Costa © 2025
+# Description: A shopping cart application
+# Showing creativity: I added an option to pay the total amount, by doing so the items are removed and the the final price is reseted
 
-#Declaring global variables
+# Declaring global variables
 choice = 0
 items = []
 prices = []
 final_price = 0
 
-#Main loop
+# Main loop
 while choice != 5:
     print("\nWelcome to the shopping menu!")
     choice = int(input("What would you like to do?\n[1] - Add an item to the shopping cart\n[2] - Display cart items\n[3] - Remove an item\n[4] - Display total\n[5] - Quit "))

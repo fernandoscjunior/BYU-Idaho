@@ -1,9 +1,6 @@
 class BreathingActivity : Activity
 {
-    public BreathingActivity(string name, string description) : base(name, description)
-    {
-    }
-
+    public BreathingActivity(string name, string description) : base(name, description) {}
     public void Run()
     {
         DisplayStartingMessage();
@@ -28,6 +25,5 @@ class BreathingActivity : Activity
         }
 
         DisplayEndingMessage();
-        
     }
 }

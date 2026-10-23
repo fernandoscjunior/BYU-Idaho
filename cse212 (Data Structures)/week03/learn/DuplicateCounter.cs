@@ -1,6 +1,6 @@
 ﻿public class DuplicateCounter
 {
-    //Count how many duplicates are in a collection of data.
+    // Counts how many duplicates are in a collection of data.
 
     public static void Run()
     {
@@ -37,7 +37,6 @@
                 set.Add(x);
             }
         }
-
         return duplicates;
     }
 }

@@ -4,20 +4,20 @@ SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 
--- -----------------------------------------------------
+-------------------------
 -- Schema university
--- -----------------------------------------------------
+-------------------------
 DROP SCHEMA IF EXISTS `university` ;
 
--- -----------------------------------------------------
+-------------------------
 -- Schema university
--- -----------------------------------------------------
+-------------------------
 CREATE SCHEMA IF NOT EXISTS `university` DEFAULT CHARACTER SET utf8 ;
 USE `university` ;
 
--- -----------------------------------------------------
+---------------------------------
 -- Table `university`.`college`
--- -----------------------------------------------------
+---------------------------------
 DROP TABLE IF EXISTS `university`.`college` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`college` (
@@ -27,9 +27,9 @@ CREATE TABLE IF NOT EXISTS `university`.`college` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+------------------------------------
 -- Table `university`.`department`
--- -----------------------------------------------------
+------------------------------------
 DROP TABLE IF EXISTS `university`.`department` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`department` (
@@ -47,9 +47,9 @@ CREATE TABLE IF NOT EXISTS `university`.`department` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+-------------------------------
 -- Table `university`.`course`
--- -----------------------------------------------------
+-------------------------------
 DROP TABLE IF EXISTS `university`.`course` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`course` (
@@ -68,9 +68,9 @@ CREATE TABLE IF NOT EXISTS `university`.`course` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+---------------------------------
 -- Table `university`.`faculty`
--- -----------------------------------------------------
+----------------------------------
 DROP TABLE IF EXISTS `university`.`faculty` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`faculty` (
@@ -81,9 +81,9 @@ CREATE TABLE IF NOT EXISTS `university`.`faculty` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+-------------------------------
 -- Table `university`.`term`
--- -----------------------------------------------------
+-------------------------------
 DROP TABLE IF EXISTS `university`.`term` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`term` (
@@ -94,9 +94,9 @@ CREATE TABLE IF NOT EXISTS `university`.`term` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+--------------------------------
 -- Table `university`.`section`
--- -----------------------------------------------------
+--------------------------------
 DROP TABLE IF EXISTS `university`.`section` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`section` (
@@ -128,9 +128,9 @@ CREATE TABLE IF NOT EXISTS `university`.`section` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+----------------------------------
 -- Table `university`.`student`
--- -----------------------------------------------------
+----------------------------------
 DROP TABLE IF EXISTS `university`.`student` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`student` (
@@ -145,9 +145,9 @@ CREATE TABLE IF NOT EXISTS `university`.`student` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
+-----------------------------------
 -- Table `university`.`enrollment`
--- -----------------------------------------------------
+-----------------------------------
 DROP TABLE IF EXISTS `university`.`enrollment` ;
 
 CREATE TABLE IF NOT EXISTS `university`.`enrollment` (
@@ -350,4 +350,3 @@ WHERE term_id = 2
 GROUP BY lname, fname
 HAVING SUM(course_credit) > 3
 ORDER BY SUM(course_credit) DESC;
-

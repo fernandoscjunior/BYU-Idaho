@@ -1,8 +1,6 @@
-using System;
-
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         Adress adress = new Adress();
         adress.SetStreet("Whatsigma street 800");
@@ -36,9 +34,7 @@ class Program
         product1.SetProductPrice(8.90);
         product1.SetProductQuantity(6);
 
-        List<Product> productList = new List<Product>();
-        productList.Add(product);
-        productList.Add(product1);
+        List<Product> productList = [product, product1];
 
         Order order = new Order();
         order.SetCustomer(customer);
@@ -60,8 +56,7 @@ class Program
         order2.PackingLabel();
         order2.ShippingLabel();
         order2.TotalPrice();
-
         
-        //create 3 orders that call packinglabel, shippinglabel and totalprice
+        // Creates 3 orders that call packinglabel, shippinglabel and totalprice
     }
 }

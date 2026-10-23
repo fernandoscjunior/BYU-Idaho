@@ -1,6 +1,4 @@
-using System.Drawing;
 using System.Text.Json;
-
 public static class SetsAndMaps
 {
     /// <summary>
@@ -67,11 +65,8 @@ public static class SetsAndMaps
             else
             {
                 degrees[fields[3]] += 1;
-            }    
-            //degrees.Add(fields[2], fields[1]);
-            
+            }                
         }
-
         return degrees;
     }
 
@@ -172,5 +167,5 @@ public static class SetsAndMaps
         }
     
         return result.ToArray();
-        }
+    }
 }

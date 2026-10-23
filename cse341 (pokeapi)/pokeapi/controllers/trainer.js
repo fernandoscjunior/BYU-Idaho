@@ -20,7 +20,12 @@ const getSingle = async (req, res) => {
   }
   const trainerId = new ObjectId(req.params.id);
   try {
-    const result = await mongodb.getDb().db().collection("trainers").find({ _id: trainerId }).toArray();
+    const result = await mongodb
+      .getDb()
+      .db()
+      .collection("trainers")
+      .find({ _id: trainerId })
+      .toArray();
     res.setHeader("Content-Type", "application/json");
     res.status(200).json(result[0]);
   } catch (err) {
@@ -35,7 +40,6 @@ const createTrainer = async (req, res) => {
     badges: req.body.badges,
     age: req.body.age,
     favoritePkmn: req.body.favoritePkmn
-
   };
   const response = await mongodb.getDb().db().collection("trainers").insertOne(pkmnTrainer);
 

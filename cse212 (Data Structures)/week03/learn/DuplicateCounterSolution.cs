@@ -1,7 +1,7 @@
 ﻿public class DuplicateCounterSolution
 {
-    //CSE 212 Lesson 5C Solved
-    //Count how many duplicates are in a collection of data.
+    // CSE 212 Lesson 5C Solved
+    // Counts how many duplicates are in a collection of data.
 
     public static void Run()
     {

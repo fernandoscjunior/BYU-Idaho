@@ -1,15 +1,15 @@
 const utilities = require("../utilities/")
 const accountModel = require("../models/account-model")
 const bcrypt = require("bcryptjs")
-const jwt = require("jsonwebtoken") 
+const jwt = require("jsonwebtoken")
 const Util = require("../utilities/")
 require("dotenv").config()
 
 const accountCont = {}
 
 /*****************************************
-*  Deliver login view
-*****************************************/
+ *  Deliver login view
+ *****************************************/
 accountCont.buildLogin = async function (req, res, next) {
   let nav = await utilities.getNav()
   res.render("./account/login", {
@@ -25,7 +25,7 @@ accountCont.buildRegister = async function (req, res, next) {
   res.render("./account/register", {
     title: "Register",
     nav,
-    errors: null
+    errors: null,
   })
 }
 
@@ -33,9 +33,9 @@ accountCont.buildRegister = async function (req, res, next) {
 accountCont.deliverManagement = async function (req, res, next) {
   let nav = await utilities.getNav()
   res.render("account/management", {
-    title : "Account manager",
+    title: "Account manager",
     nav,
-    errors: null
+    errors: null,
   })
 }
 
@@ -45,14 +45,14 @@ accountCont.deliverUpdate = async function (req, res, next) {
   const user_id = req.params.id
   const test = await accountModel.getAccountById(user_id)
   res.render("account/edit-account", {
-    title : "Account update",
+    title: "Account update",
     nav,
     user_id,
-    user_firstname : test.account_firstname,
-    user_lastname : test.account_lastname,
-    user_email : test.account_email,
-    user_password : test.account_password,
-    errors : null
+    user_firstname: test.account_firstname,
+    user_lastname: test.account_lastname,
+    user_email: test.account_email,
+    user_password: test.account_password,
+    errors: null,
   })
 }
 
@@ -64,21 +64,20 @@ accountCont.deliverCart = async function (req, res, next) {
   const classification_grid = await utilities.buildCart(cart)
   if (classification_grid) {
     res.render("account/cart", {
-    title : "Your cart",
-    nav,
-    errors : null,
-    classification_grid
-  })
+      title: "Your cart",
+      nav,
+      errors: null,
+      classification_grid,
+    })
   } else {
     req.flash("notice", "Your cart is empty")
     res.render("account/cart", {
-    title : "Your cart",
-    nav,
-    errors : null,
-    classification_grid
-  })
+      title: "Your cart",
+      nav,
+      errors: null,
+      classification_grid,
+    })
   }
-
 }
 
 // Adds vehicle to the cart if user is logged in
@@ -91,21 +90,20 @@ accountCont.deliverAddCart = async function (req, res, next) {
     if (result) {
       req.flash("notice", "The car was added to your cart")
       res.render("account/management", {
-      title : "Account Manager",
-      nav, 
-      errors : null
-    })
+        title: "Account Manager",
+        nav,
+        errors: null,
+      })
     } else {
       req.flash("notice", "The insert failed")
     }
-
   } else {
     req.flash("notice", "You have to login to add cars to the cart")
     res.render("account/login", {
-    title : "Login",
-    nav, 
-    errors : null
-  })
+      title: "Login",
+      nav,
+      errors: null,
+    })
   }
 }
 
@@ -121,28 +119,33 @@ accountCont.deleteCart = async function (req, res, next) {
   if (result) {
     req.flash("notice", "The vehicle was removed from your cart")
     res.render("account/management", {
-    title : "Account Manager",
-    nav,
-    errors : null,
-    classification_grid
-  })
+      title: "Account Manager",
+      nav,
+      errors: null,
+      classification_grid,
+    })
   } else {
     req.flash("notice", "An error occured")
     res.render("account/cart", {
-    title : "Your cart",
-    nav,
-    errors : null,
-    classification_grid
+      title: "Your cart",
+      nav,
+      errors: null,
+      classification_grid,
     })
   }
 }
 
 /* ****************************************
-*  Process Registration
-* *************************************** */
+ *  Process Registration
+ * *************************************** */
 accountCont.registerAccount = async function (req, res) {
   let nav = await utilities.getNav()
-  const { account_firstname, account_lastname, account_email, account_password } = req.body
+  const {
+    account_firstname,
+    account_lastname,
+    account_email,
+    account_password,
+  } = req.body
 
   // Hash the password before storing
   let hashedPassword
@@ -150,7 +153,10 @@ accountCont.registerAccount = async function (req, res) {
     // regular password and cost (salt is generated automatically)
     hashedPassword = await bcrypt.hashSync(account_password, 10)
   } catch (error) {
-    req.flash("notice", 'Sorry, there was an error processing the registration.')
+    req.flash(
+      "notice",
+      "Sorry, there was an error processing the registration.",
+    )
     res.status(500).render("account/register", {
       title: "Registration",
       nav,
@@ -162,13 +168,13 @@ accountCont.registerAccount = async function (req, res) {
     account_firstname,
     account_lastname,
     account_email,
-    hashedPassword
+    hashedPassword,
   )
 
   if (regResult) {
     req.flash(
       "notice",
-      `Congratulations, you\'re registered ${account_firstname}. Please log in.`
+      `Congratulations, you\'re registered ${account_firstname}. Please log in.`,
     )
     res.status(201).render("account/login", {
       title: "Login",
@@ -188,17 +194,20 @@ accountCont.registerAccount = async function (req, res) {
 //Process account update
 accountCont.accountUpdate = async function (req, res) {
   let nav = await utilities.getNav()
-  const { account_firstname, account_lastname, account_email, account_id } = req.body
-  const updResult = await accountModel.updateAccount(account_firstname, account_lastname, account_email, account_id)
+  const { account_firstname, account_lastname, account_email, account_id } =
+    req.body
+  const updResult = await accountModel.updateAccount(
+    account_firstname,
+    account_lastname,
+    account_email,
+    account_id,
+  )
   if (updResult) {
-    req.flash(
-      "notice",
-      `Congratulations, you\'ve updated your information`
-    )
+    req.flash("notice", `Congratulations, you\'ve updated your information`)
     res.status(201).render("account/management", {
       title: "Account Management",
       nav,
-      id : account_id,
+      id: account_id,
       account_firstname,
       account_lastname,
       account_email,
@@ -224,7 +233,7 @@ accountCont.passwordUpdate = async function (req, res) {
     // regular password and cost (salt is generated automatically)
     hashedPassword = await bcrypt.hashSync(account_password, 10)
   } catch (error) {
-    req.flash("notice", 'Sorry, there was an error processing the update.')
+    req.flash("notice", "Sorry, there was an error processing the update.")
     res.status(500).render("account/edit-account", {
       title: "Account Update",
       nav,
@@ -232,17 +241,17 @@ accountCont.passwordUpdate = async function (req, res) {
     })
   }
 
-  const updResult = await accountModel.updatePassword(hashedPassword, account_id)
+  const updResult = await accountModel.updatePassword(
+    hashedPassword,
+    account_id,
+  )
 
   if (updResult) {
-    req.flash(
-      "notice",
-      `Congratulations, you have altered your password`
-    )
+    req.flash("notice", `Congratulations, you have altered your password`)
     res.status(201).render("account/management", {
       title: "Account Management",
       nav,
-      id : account_id,
+      id: account_id,
       errors: null,
     })
   } else {
@@ -256,14 +265,14 @@ accountCont.passwordUpdate = async function (req, res) {
 }
 
 // Logout process
-accountCont.logout = async function(req, res, render) {
+accountCont.logout = async function (req, res, render) {
   let nav = await utilities.getNav()
-  res.clearCookie('jwt');
-  res.clearCookie('sessionId');
+  res.clearCookie("jwt")
+  res.clearCookie("sessionId")
   res.render("account/logout", {
-    title : "You were logged out successfully",
+    title: "You were logged out successfully",
     nav,
-    errors: null
+    errors: null,
   })
 }
 
@@ -287,16 +296,26 @@ accountCont.accountLogin = async function (req, res) {
   try {
     if (await bcrypt.compare(account_password, accountData.account_password)) {
       delete accountData.account_password
-      const accessToken = jwt.sign(accountData, process.env.ACCESS_TOKEN_SECRET, { expiresIn: 3600 * 1000 })
-      if(process.env.NODE_ENV === 'development') {
+      const accessToken = jwt.sign(
+        accountData,
+        process.env.ACCESS_TOKEN_SECRET,
+        { expiresIn: 3600 * 1000 },
+      )
+      if (process.env.NODE_ENV === "development") {
         res.cookie("jwt", accessToken, { httpOnly: true, maxAge: 3600 * 1000 })
       } else {
-        res.cookie("jwt", accessToken, { httpOnly: true, secure: true, maxAge: 3600 * 1000 })
+        res.cookie("jwt", accessToken, {
+          httpOnly: true,
+          secure: true,
+          maxAge: 3600 * 1000,
+        })
       }
       return res.redirect("/account/")
-    }
-    else {
-      req.flash("message notice", "Please check your credentials and try again.")
+    } else {
+      req.flash(
+        "message notice",
+        "Please check your credentials and try again.",
+      )
       res.status(400).render("account/login", {
         title: "Login",
         nav,
@@ -305,7 +324,7 @@ accountCont.accountLogin = async function (req, res) {
       })
     }
   } catch (error) {
-    throw new Error('Access Forbidden')
+    throw new Error("Access Forbidden")
   }
 }
 

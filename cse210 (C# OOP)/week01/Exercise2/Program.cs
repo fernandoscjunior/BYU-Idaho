@@ -1,8 +1,6 @@
-using System;
-
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         Console.Write("Type your grade percentage:");
         string grade = Console.ReadLine();
@@ -45,6 +43,5 @@ class Program
         {
             Console.WriteLine("Sorry mate, try harder, better, faster, stronger next time.");
         }
-
     }
 }

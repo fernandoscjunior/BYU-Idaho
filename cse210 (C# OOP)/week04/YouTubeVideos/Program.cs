@@ -1,20 +1,14 @@
-using System;
-
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        //Comment comment = new Comment();
-        //comment._user = "LittleJohn1442";
-        //comment._commentContent = "lorem ipsulum dolor set amet...";
-
         Comment comment1 = new Comment();
         comment1._user = "Charlie Brown";
         comment1._commentContent = "Where is Snoopy? Good grief!";
 
         Comment comment2 = new Comment();
         comment2._user = "Sally Brown";
-        comment2._commentContent = "Why do we have to watch thisin school? I bet Abraham Lincoln didn't watch this video when he was at school.";
+        comment2._commentContent = "Why do we have to watch this in school? I bet Abraham Lincoln didn't watch this video when he was at school.";
 
         Comment comment3 = new Comment();
         comment3._user = "Lucy van Pelt";
@@ -69,10 +63,7 @@ class Program
         video2._comments.Add(comment4);
         video2._comments.Add(comment6);
 
-        List<Video> videos = new List<Video>();
-        videos.Add(video);
-        videos.Add(video1);
-        videos.Add(video2);
+        List<Video> videos = [video, video1, video2];
 
         foreach (Video content in videos)
         {

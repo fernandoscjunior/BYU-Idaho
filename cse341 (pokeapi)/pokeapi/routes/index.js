@@ -6,11 +6,13 @@ router.use("/", require("./swagger"));
 router.use("/pokemon", require("./pokemon"));
 router.use("/trainer", require("./trainer"));
 
-router.get("/login", passport.authenticate('github'), (req, res) => {});
+router.get("/login", passport.authenticate("github"), () => {});
 
-router.get("/logout", function(req, res, next) {
-  req.logout(function(err) {
-    if(err) {return next(err);}
+router.get("/logout", function (req, res, next) {
+  req.logout(function (err) {
+    if (err) {
+      return next(err);
+    }
     res.redirect("/");
   });
 });

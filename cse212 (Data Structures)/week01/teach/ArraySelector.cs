@@ -1,5 +1,3 @@
-using System.IO.Pipelines;
-
 public static class ArraySelector
 {
     public static void Run()

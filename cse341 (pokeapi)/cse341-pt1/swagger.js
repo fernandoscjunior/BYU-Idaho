@@ -9,7 +9,7 @@ const doc = {
     }
   },
   host: "localhost:3000",
-  schemes: ['http', 'https'],
+  schemes: ["http", "https"]
 };
 
 const outputFile = "./swagger.json";

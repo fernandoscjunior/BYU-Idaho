@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 class VerseManager
 {
     private List<List<string>> words;
@@ -9,9 +5,9 @@ class VerseManager
     private Random random;
     public VerseManager(List<string> verses)
     {
-        // Split each verse into words.
+        // Splits each verse into words.
         words = verses.Select(v => v.Split(' ').ToList()).ToList();
-        // Initialize the hidden status for each word as false  
+        // Initializes the hidden status for each word as false  
         hidden = words.Select(w => Enumerable.Repeat(false, w.Count).ToList()).ToList();
         random = new Random();
     }
@@ -19,7 +15,7 @@ class VerseManager
     public void HideRandomWords(int count)
     {
         int hiddenCount = 0;
-        // Build a list of all (verse, word) indices.
+        // Builds a list of all (verse, word) indexes.
         var wordIndexes = new List<(int verseIndex, int wordIndex)>();
         for (int i = 0; i < words.Count; i++)
         {

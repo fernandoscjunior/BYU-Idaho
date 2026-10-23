@@ -1,9 +1,9 @@
 const { body } = require("express-validator");
 const validate = {};
 
-/*  **********************************
-  Menu Items Validation Rules
-********************************** */
+/***********************************
+ * Menu Items Validation Rules
+ ***********************************/
 validate.menu_itemsRules = () => {
     return [
         body("name").trim().notEmpty().isString().isLength({ min: 2 }),

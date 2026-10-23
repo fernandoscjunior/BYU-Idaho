@@ -2,7 +2,7 @@
 const Employee = require("../models/employees");
 const { CastError, DocumentNotFoundError } = require("mongoose").Error;
 
-const getAllEmployees = async (req, res, next) => {
+const getAllEmployees = async (res, next) => {
     try {
         const Employees = await Employee.find();
         if (!Employees) {

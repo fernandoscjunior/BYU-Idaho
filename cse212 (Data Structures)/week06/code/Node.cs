@@ -6,10 +6,10 @@ public class Node
 
     public Node(int data)
     {
-        this.Data = data;
+        Data = data;
     }
 
-    public void Insert(int value) // Done
+    public void Insert(int value)
     {
         if (value == Data)
             return;
@@ -32,7 +32,7 @@ public class Node
         }
     }
 
-    public bool Contains(int value) // Done
+    public bool Contains(int value)
     {
         if (value == Data)
             return true;
@@ -52,7 +52,6 @@ public class Node
             else
                 return Right.Contains(value);
         }
-        
     }
 
     public int GetHeight()

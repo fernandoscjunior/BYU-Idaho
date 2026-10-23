@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 class Prompter
 {
     private List<string> questions;
