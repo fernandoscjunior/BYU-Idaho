@@ -20,3 +20,14 @@ CSE310 - Applied Programming
 CSE340 - Web Back-End Development  
 CSE341 - Web Services  
 ITM111 - Introduction to Databases  
+
+## Notes
+
+Some updates to old assignments were made, such as:
+-Comments were improved
+-Redundancies were removed
+-CSS optimizations were made
+-Typos fixed
+-etc
+
+However no feature was added or removed for the sake of preserving assignments for archiving reasons.
