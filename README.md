@@ -23,7 +23,7 @@ ITM111 - Introduction to Databases
 
 ## Notes
 
-Some updates to old assignments were made, such as:
+Some updates to old assignments were made, such as:  
 -Comments were improved  
 -Redundancies were removed  
 -CSS optimizations were made  
