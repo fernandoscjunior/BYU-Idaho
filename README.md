@@ -17,6 +17,7 @@ CSE210 - Programming with Classes
 CSE212 - Data Structures  
 CSE270 - Software Testing  
 CSE310 - Applied Programming  
+CSE325 - .NET Development  
 CSE340 - Web Back-End Development  
 CSE341 - Web Services  
 ITM111 - Introduction to Databases  

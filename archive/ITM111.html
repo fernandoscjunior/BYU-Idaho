@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYU-Idaho Projects</title>
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>ITM111 SQL Course Page</h1>
+    </header>
+    <main>
+        <div class="access">
+            <h2>SQL Code</h2>
+            <h3>Week 03</h3>
+            <code>-- MySQL Workbench Forward Engineering
+            
+            SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+            SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+            SET @OLD_SQL_MODE=@@SQL_MODE,
+            SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+            
+            -----------------
+            -- Schema mydb
+            -----------------
+            -----------------
+            -- Schema art
+            -----------------
+            DROP SCHEMA IF EXISTS `art` ;
+            
+            -----------------
+            -- Schema art
+            -----------------
+            CREATE SCHEMA IF NOT EXISTS `art` DEFAULT CHARACTER SET utf8mb3 ;
+            USE `art` ;
+            
+            ------------------------
+            -- Table `art`.`artists`
+            ------------------------
+            DROP TABLE IF EXISTS `art`.`artists` ;
+            
+            CREATE TABLE IF NOT EXISTS `art`.`artists` (
+            `artists_id` INT NOT NULL AUTO_INCREMENT,
+            `first_name` VARCHAR(25) NOT NULL,
+            `middle_name` VARCHAR(25) NULL DEFAULT NULL,
+            `last_name` VARCHAR(30) NOT NULL,
+            `country` VARCHAR(30) NOT NULL,
+            `is_local` VARCHAR(1) NOT NULL,
+            `dob` INT NOT NULL,
+            `dod` INT NULL,
+            PRIMARY KEY (`artists_id`, `is_local`))
+            ENGINE = InnoDB
+            DEFAULT CHARACTER SET = utf8mb3;
+            
+            ----------------------------
+            -- Table `art`.`artworks`
+            ----------------------------
+            DROP TABLE IF EXISTS `art`.`artworks` ;
+            
+            CREATE TABLE IF NOT EXISTS `art`.`artworks` (
+            `artworks_id` INT NOT NULL AUTO_INCREMENT,
+            `title` VARCHAR(35) NOT NULL,
+            `year` INT NOT NULL,
+            `type` VARCHAR(35) NOT NULL,
+            `file` VARCHAR(45) NOT NULL,
+            `artists_id` INT NOT NULL,
+            `period` VARCHAR(45) NOT NULL,
+            PRIMARY KEY (`artworks_id`, `artists_id`),
+            INDEX `fk_artworks_artists_idx` (`artists_id` ASC) VISIBLE,
+            CONSTRAINT `fk_artworks_artists`
+            FOREIGN KEY (`artists_id`)
+            REFERENCES `art`.`artists` (`artists_id`))
+            ENGINE = InnoDB
+            DEFAULT CHARACTER SET = utf8mb3;
+            
+            ---------------------------
+            -- Table `art`.`keywords`
+            ---------------------------
+            DROP TABLE IF EXISTS `art`.`keywords` ;
+            
+            CREATE TABLE IF NOT EXISTS `art`.`keywords` (
+            `keywords_id` INT NOT NULL AUTO_INCREMENT,
+            `keyword` VARCHAR(45) NOT NULL,
+            PRIMARY KEY (`keywords_id`))
+            ENGINE = InnoDB
+            DEFAULT CHARACTER SET = utf8mb3;
+            
+            ----------------------------------------
+            -- Table `art`.`artworks_has_keywords`
+            ----------------------------------------
+            DROP TABLE IF EXISTS `art`.`artworks_has_keywords` ;
+            
+            CREATE TABLE IF NOT EXISTS `art`.`artworks_has_keywords` (
+            `artworks_id` INT NOT NULL,
+            `artists_id` INT NOT NULL,
+            `keywords_id` INT NOT NULL,
+            PRIMARY KEY (`artworks_id`, `artists_id`, `keywords_id`),
+            INDEX `fk_artworks_has_keywords_keywords1_idx` (`keywords_id` ASC) VISIBLE,
+            INDEX `fk_artworks_has_keywords_artworks1_idx` (`artworks_id` ASC, `artists_id` ASC) VISIBLE,
+            CONSTRAINT `fk_artworks_has_keywords_artworks1`
+            FOREIGN KEY (`artworks_id` , `artists_id`)
+            REFERENCES `art`.`artworks` (`artworks_id` , `artists_id`),
+            CONSTRAINT `fk_artworks_has_keywords_keywords1`
+            FOREIGN KEY (`keywords_id`)
+            REFERENCES `art`.`keywords` (`keywords_id`))
+            ENGINE = InnoDB
+            DEFAULT CHARACTER SET = utf8mb3;
+            
+            -------------------------
+            -- Table `art`.`users`
+            -------------------------
+            DROP TABLE IF EXISTS `art`.`users` ;
+            
+            CREATE TABLE IF NOT EXISTS `art`.`users` (
+            `users_id` INT NOT NULL AUTO_INCREMENT,
+            `username` VARCHAR(20) NOT NULL,
+            `password` VARCHAR(20) NOT NULL,
+            PRIMARY KEY (`users_id`))
+            ENGINE = InnoDB
+            DEFAULT CHARACTER SET = utf8mb3;
+            
+            
+            SET SQL_MODE=@OLD_SQL_MODE;
+            SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+            SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+            
+            -- My Script
+            
+            USE art;
+            
+            INSERT INTO artists (first_name, middle_name, last_name, country, is_local, dob, dod)
+            VALUES ('Vicent', NULL, 'Van Gogh', 'France', 'N', 1853, 1890),
+            ('Rembrandt', 'Harmenszoon', 'van Rijn', 'Netherlands', 'N', 1606, 1669),
+            ('Leonardo', NULL, 'Da Vinci', 'Italy', 'N', 1452, 1519),
+            ('Venture', 'Lonzo', 'Coy', 'United States', 'Y', 1965, NULL),
+            ('Debora', NULL, 'GIll', 'United States', 'Y', 1970, NULL),
+            ('Claude', NULL, 'Monet', 'France', 'N', 1840, 1926),
+            ('Pablo', NULL, 'Picasso', 'Spain', 'N', 1904, 1973),
+            ('Michelangelo', 'di Lodovico', 'Simoni', 'Italy', 'N', 1475, 1564);
+            
+            SELECT * FROM artists;
+            
+            INSERT INTO artworks (title, year, type, file, artists_id, period)
+            VALUES ('Irises', 1889, 'Oil', 'irises.jpg', 1,'Impressionism'),
+            ('The Starry Night', 1889, 'Oil', 'starrynight.jpg', 1,'Post-impressionism'),
+            ('Sunflowers', 1888, 'Oil', 'sunflowers.jpg', 1,'Post-impressionism'),
+            ('Night Watch', 1642, 'Oil', 'nightwatch.jpg', 2,'Baroque'),
+            ('Storm of The Sea of Galilee', 1633, 'Oil', 'stormgalilee.jpg', 2,'Dutch Golden Age'),
+            ('Head of a Woman', 1508, 'Oil', 'headwoman.jpg', 3,'High Renaissance'),
+            ('Last Supper', 1498, 'Tempra', 'lastsupper.jpg', 3,'Renaissance'),
+            ('Mona Lisa', 1517, 'Oil', 'monalisa.jpg', 3,'Renaissance'),
+            ('Hillside Stream', 2005, 'Oil', 'hillsidestream.jpg', 4,'Modern'),
+            ('Old Barn', 1992, 'Oil', 'oldbarn.jpg', 4,'Modern'),
+            ('Beach Baby', 1999, 'Watercolor', 'beachababy.jpg', 5,'Modern'),
+            ('Women in the Garden', 1866, 'Oil', 'womengarden.jpg', 6,'Impressionism'),
+            ('Old Guitarist', 1904, 'Oil', 'guitarist.jpg', 7,'Modern');
+            
+            SELECT * FROM artworks;
+            
+            INSERT INTO keywords (keyword)
+            VALUES ('Flowers'),
+            ('Blue'),
+            ('Landscape'),
+            ('Girl'),
+            ('People'),
+            ('Battle'),
+            ('Boat'),
+            ('Water'),
+            ('Christ'),
+            ('Food'),
+            ('Baby');
+            
+            SELECT * FROM keywords;
+        </code>
+        <h3>Week 04</h3>
+        <code>
+            #V_art database
+            USE v_art;
+            -- First query for v_art database
+            INSERT INTO artist (fname, lname, dob, dod, country, local)
+            VALUES ('Johannes', 'Vermeer', 1632, 1674, 'Netherlands', 'N');
+            
+            -- Second query for v_art database
+            SELECT *
+            FROM artist
+            ORDER BY lname;
+            
+            -- Third query for v_art database
+            UPDATE artist
+            SET dod = 1675
+            WHERE artist_id = 10;
+            
+            -- Fourth and last query for v_art database
+            DELETE FROM artist
+            WHERE artist_id = 10;
+            
+            #Bike Database
+            USE bike;
+            -- First query for bike database
+            SELECT first_name, last_name, phone
+            FROM customer
+            WHERE state = 'TX' AND city = 'Houston';
+            
+            -- Second query for bike database
+            SELECT product_name, list_price, list_price - 500 AS 'Discounted Price'
+            FROM product
+            WHERE list_price >= 5000
+            ORDER BY list_price DESC;
+            
+            -- Third query for bike database
+            SELECT first_name, last_name, email
+            FROM staff
+            WHERE store_id <> 1;
+            
+                -- Fourth query for bike database
+                SELECT product_name, model_year, list_price
+                FROM product
+                WHERE product_name LIKE '%spider%';
+            
+                -- Fifth query for bike database
+                SELECT product_name, list_price
+                FROM product
+                WHERE list_price BETWEEN 500 AND 550
+                ORDER BY list_price ASC;
+            
+                -- Sixth query for bike database
+                SELECT first_name, last_name, phone, street, city, state, zip_code
+                FROM customer
+                WHERE phone IS NOT NULL AND city LIKE '%ach%' OR phone IS NOT NULL AND city LIKE '%och%' OR last_name = 'William'
+                LIMIT 5;
+            
+                -- Seventh query for the bike database
+                SELECT SUBSTRING(product_name, 1, LOCATE(' -', product_name)) AS 'Product Name Without Year'
+                FROM product
+                ORDER BY product_id ASC
+                LIMIT 14;
+            
+                -- Eigthth query for the bike database
+                SELECT product_name, CONCAT('$', FORMAT(list_price / 3, 2, 'en-US')) AS 'One of 3 Payments'
+                FROM product
+                WHERE product_name LIKE '%2019';
+            
+                #Magazine Database
+                USE magazine;
+                -- First query for magazine database
+                SELECT magazineName, ROUND(magazinePrice - 3 / 100 * magazinePrice, 2) AS '3% Off'
+                FROM magazine;
+            
+                -- Second query for magazine database
+                SELECT subscriberKey, ROUND(DATEDIFF('2020-12-20', subscriptionStartDate) / 365) AS 'Years since subscription'
+                FROM subscription;
+            
+                -- Third query for magazine database
+                SELECT subscriptionStartDate,
+                subscriptionLength, DATE_FORMAT(DATE_ADD(subscriptionStartDate, INTERVAL subscriptionLength MONTH), '%M %e, %Y') AS
+                'Subscription end'
+                FROM subscription;
+        </code>
+        <h3>Week 05</h3>
+        <code>
+            #v_art database
+            USE v_art;
+            
+            -- 1st query
+            SELECT artfile
+            FROM artwork
+            WHERE period = 'Impressionism';
+            
+            -- 2nd query
+            SELECT artfile
+            FROM artwork a
+            JOIN artwork_keyword ak
+            ON ak.artwork_id = a.artwork_id
+            JOIN keyword k
+            ON ak.keyword_id = k.keyword_id
+            WHERE keyword LIKE 'Flower%';
+            
+            -- 3rd query
+            SELECT fname, lname, title
+            FROM artist ast
+            LEFT JOIN artwork ak
+            ON ast.artist_id = ak.artist_id;
+            
+            #magazine datatable
+            USE magazine;
+            
+            -- 1st query
+            SELECT magazineName, subscriberLastName, subscriberFirstName
+            FROM magazine m
+            JOIN subscription sn
+            ON m.magazineKey = sn.magazineKey
+            JOIN subscriber s
+            ON sn.subscriberKey = s.subscriberKey
+            ORDER BY magazineName;
+            
+            -- 2nd query
+            SELECT magazineName
+            FROM magazine m
+            JOIN subscription sn
+            ON m.magazineKey = sn.magazineKey
+            JOIN subscriber s
+            ON sn.subscriberKey = s.subscriberKey
+            WHERE subscriberFirstName = 'Samantha' AND subscriberLastName = 'Sanders'
+            ORDER BY magazineName;
+            
+            #employees database
+            USE employees;
+            
+            -- 1st query
+            SELECT first_name, last_name
+            FROM employees e
+            JOIN dept_emp de
+            ON e.emp_no = de.emp_no
+            JOIN departments d
+            ON de.dept_no = d.dept_no
+            WHERE dept_name = 'Customer Service'
+            ORDER BY last_name
+            LIMIT 5;
+            
+            -- 2nd query
+            SELECT first_name, last_name, dept_name, salary, s.from_date
+            FROM employees e
+            JOIN salaries s
+            ON s.emp_no = e.emp_no
+            JOIN dept_emp de
+            ON de.emp_no = e.emp_no
+            JOIN departments d
+            ON d.dept_no = de.dept_no
+            WHERE first_name = 'Berni' AND last_name = 'Genin'
+            ORDER BY s.from_date DESC
+            LIMIT 1;
+            
+            ##
+            -- Summary Queries
+            ##
+            -- bike Database
+            USE bike;
+            
+            -- 1st query
+            SELECT ROUND(AVG(quantity))
+            FROM stock;
+            
+            -- 2nd query
+            SELECT product_name
+            FROM product p
+            JOIN stock s
+            ON p.product_id = s.product_id
+            WHERE quantity = 0
+            GROUP BY product_name
+            ORDER BY product_name;
+            
+            -- 3rd query
+            SELECT category_name, SUM(quantity) instock
+            FROM category c
+            JOIN product p
+            ON c.category_id = p.category_id
+            JOIN stock s
+            ON p.product_id = s.product_id
+            WHERE store_id = 2
+            GROUP BY category_name
+            ORDER BY SUM(quantity) ASC;
+            
+            #employees database
+            USE employees;
+            
+            -- 1st query
+            SELECT COUNT(emp_no)
+            FROM employees;
+            
+            -- 2nd query
+            SELECT dept_name, FORMAT(AVG(salary), 2) AS average_salary
+            FROM salaries s
+            JOIN employees e
+            ON s.emp_no = e.emp_no
+            JOIN dept_emp de
+            ON e.emp_no = de.emp_no
+            JOIN departments d
+            ON de.dept_no = d.dept_no
+            GROUP BY dept_name
+            HAVING AVG(salary) < 60000; -- 3rd and last query SELECT dept_name, COUNT(gender) as 'Number of females' FROM employees
+                e JOIN dept_emp de ON e.emp_no=de.emp_no JOIN departments d ON de.dept_no=d.dept_no WHERE gender='F' GROUP BY
+                dept_name;
+        </code>
+        <h3>Week 06</h3>
+        <code>
+            -- MySQL Workbench Forward Engineering
+            
+            SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+            SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+            SET @OLD_SQL_MODE=@@SQL_MODE,
+            SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+            
+            -------------------------
+            -- Schema university
+            -------------------------
+            DROP SCHEMA IF EXISTS `university` ;
+            
+            -------------------------
+            -- Schema university
+            -------------------------
+            CREATE SCHEMA IF NOT EXISTS `university` DEFAULT CHARACTER SET utf8 ;
+            USE `university` ;
+            
+            ---------------------------------
+            -- Table `university`.`college`
+            ---------------------------------
+            DROP TABLE IF EXISTS `university`.`college` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`college` (
+            `college_id` INT NOT NULL,
+            `college_name` VARCHAR(100) NOT NULL,
+            PRIMARY KEY (`college_id`))
+            ENGINE = InnoDB;
+            
+            
+            ------------------------------------
+            -- Table `university`.`department`
+            ------------------------------------
+            DROP TABLE IF EXISTS `university`.`department` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`department` (
+            `department_id` INT NOT NULL,
+            `department_name` VARCHAR(100) NOT NULL,
+            `department_code` VARCHAR(45) NOT NULL,
+            `college_id` INT NOT NULL,
+            PRIMARY KEY (`department_id`, `college_id`),
+            INDEX `fk_department_college1_idx` (`college_id` ASC) VISIBLE,
+            CONSTRAINT `fk_department_college1`
+            FOREIGN KEY (`college_id`)
+            REFERENCES `university`.`college` (`college_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION)
+            ENGINE = InnoDB;
+            
+            
+            -------------------------------
+            -- Table `university`.`course`
+            -------------------------------
+            DROP TABLE IF EXISTS `university`.`course` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`course` (
+            `course_id` INT NOT NULL,
+            `course_title` VARCHAR(30) NOT NULL,
+            `course_num` INT NOT NULL,
+            `course_credit` INT NOT NULL,
+            `department_id` INT NOT NULL,
+            PRIMARY KEY (`course_id`, `department_id`),
+            INDEX `fk_course_department1_idx` (`department_id` ASC) VISIBLE,
+            CONSTRAINT `fk_course_department1`
+            FOREIGN KEY (`department_id`)
+            REFERENCES `university`.`department` (`department_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION)
+            ENGINE = InnoDB;
+            
+            
+            ---------------------------------
+            -- Table `university`.`faculty`
+            ----------------------------------
+            DROP TABLE IF EXISTS `university`.`faculty` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`faculty` (
+            `faculty_id` INT NOT NULL,
+            `faculty_fname` VARCHAR(45) NOT NULL,
+            `faculty_lname` VARCHAR(45) NOT NULL,
+            PRIMARY KEY (`faculty_id`))
+            ENGINE = InnoDB;
+            
+            
+            -------------------------------
+            -- Table `university`.`term`
+            -------------------------------
+            DROP TABLE IF EXISTS `university`.`term` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`term` (
+            `term_id` INT NOT NULL,
+            `term_year` YEAR NOT NULL,
+            `term_season` VARCHAR(45) NOT NULL,
+            PRIMARY KEY (`term_id`))
+            ENGINE = InnoDB;
+            
+            
+            --------------------------------
+            -- Table `university`.`section`
+            --------------------------------
+            DROP TABLE IF EXISTS `university`.`section` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`section` (
+            `section_id` INT NOT NULL,
+            `section_num` VARCHAR(45) NOT NULL,
+            `faculty_id` INT NOT NULL,
+            `course_id` INT NOT NULL,
+            `term_id` INT NOT NULL,
+            `capacity` INT NOT NULL,
+            PRIMARY KEY (`section_id`, `faculty_id`, `course_id`, `term_id`),
+            INDEX `fk_section_faculty1_idx` (`faculty_id` ASC) VISIBLE,
+            INDEX `fk_section_course1_idx` (`course_id` ASC) VISIBLE,
+            INDEX `fk_section_term1_idx` (`term_id` ASC) VISIBLE,
+            CONSTRAINT `fk_section_faculty1`
+            FOREIGN KEY (`faculty_id`)
+            REFERENCES `university`.`faculty` (`faculty_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION,
+            CONSTRAINT `fk_section_course1`
+            FOREIGN KEY (`course_id`)
+            REFERENCES `university`.`course` (`course_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION,
+            CONSTRAINT `fk_section_term1`
+            FOREIGN KEY (`term_id`)
+            REFERENCES `university`.`term` (`term_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION)
+            ENGINE = InnoDB;
+            
+            
+            ----------------------------------
+            -- Table `university`.`student`
+            ----------------------------------
+            DROP TABLE IF EXISTS `university`.`student` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`student` (
+            `student_id` INT NOT NULL,
+            `fname` VARCHAR(30) NOT NULL,
+            `lname` VARCHAR(45) NOT NULL,
+            `city` VARCHAR(45) NOT NULL,
+            `state` CHAR(2) NOT NULL,
+            `gender` ENUM('F', 'M') NOT NULL,
+            `dob` DATE NOT NULL,
+            PRIMARY KEY (`student_id`))
+            ENGINE = InnoDB;
+            
+            
+            -----------------------------------
+            -- Table `university`.`enrollment`
+            -----------------------------------
+            DROP TABLE IF EXISTS `university`.`enrollment` ;
+            
+            CREATE TABLE IF NOT EXISTS `university`.`enrollment` (
+            `enrollment_id` INT NOT NULL,
+            `student_id` INT NOT NULL,
+            `section_id` INT NOT NULL,
+            PRIMARY KEY (`enrollment_id`),
+            INDEX `fk_student_has_course_student1_idx` (`student_id` ASC) VISIBLE,
+            INDEX `fk_enrollment_section1_idx` (`section_id` ASC) VISIBLE,
+            CONSTRAINT `fk_student_has_course_student1`
+            FOREIGN KEY (`student_id`)
+            REFERENCES `university`.`student` (`student_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION,
+            CONSTRAINT `fk_enrollment_section1`
+            FOREIGN KEY (`section_id`)
+            REFERENCES `university`.`section` (`section_id`)
+            ON DELETE NO ACTION
+            ON UPDATE NO ACTION)
+            ENGINE = InnoDB;
+            
+            
+            SET SQL_MODE=@OLD_SQL_MODE;
+            SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+            SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+            
+            
+            #INSERTs
+            -- Insert statements:
+            USE university;
+            
+            INSERT INTO student
+            VALUES (1, 'Paul', 'Miller', 'Dallas', 'TX', 'M', '1996-02-22'),
+            (2, 'Katie', 'Smith', 'Provo', 'UT', 'F', '1995-07-22'),
+            (3, 'Kelly', 'Jones', 'Provo', 'UT', 'F', '1998-06-22'),
+            (4, 'Devon', 'Merril', 'Mesa', 'AZ', 'M', '2000-07-22'),
+            (5, 'Mandy', 'Murdock', 'Topeka', 'KS', 'F', '1996-11-22'),
+            (6, 'Alece', 'Adams', 'Rigby', 'ID', 'F', '1997-05-22'),
+            (7, 'Bryce', 'Carlson', 'Bozeman', 'MT', 'M', '1997-11-22'),
+            (8, 'Preston', 'Larsen', 'Decatur', 'TN', 'M', '1996-09-22'),
+            (9, 'Julia', 'Madsen', 'Rexburg', 'ID', 'F', '1998-09-22'),
+            (10, 'Susan', 'Sorensen', 'Mesa', 'AZ', 'F', '1998-08-09');
+            
+            INSERT INTO college
+            VALUES (1, 'College of Physical Science and Engineering'),
+            (2, 'College of Business and Communication'),
+            (3, 'College of Language and Letters');
+            
+            INSERT INTO department
+            VALUES (1, 'Computer Information Technology', 'ITM', 1),
+            (2, 'Economics', 'ECON', 2),
+            (3, 'Humanities and Philosophy', 'HUM', 3);
+            
+            INSERT INTO course
+            VALUES (1, 'Intro to Databases', 111, 3, 1),
+            (2, 'Econometrics', 388, 4, 2),
+            (3, 'Micro Economics', 150, 3, 2),
+            (4, 'Classical Heritage', 376, 2, 3);
+            
+            INSERT INTO term
+            VALUES (1, 2018, 'Winter'),
+            (2, 2019, 'Fall');
+            
+            INSERT INTO faculty
+            VALUES (1, 'Marty ', 'Morring'),
+            (2, 'Nate', 'Norris'),
+            (3, 'Ben', 'Barrus'),
+            (4, 'John', 'Jensen'),
+            (5, 'Bill', 'Barney');
+            
+            INSERT INTO section
+            VALUES (1, '1', 1, 1, 2, 30),
+            (2, '1', 2, 3, 2, 50),
+            (3, '2', 2, 3, 2, 50),
+            (4, '1', 3, 2, 2, 35),
+            (5, '1', 4, 4, 2, 30),
+            (6, '2', 1, 1, 1, 30),
+            (7, '3', 3, 1, 1, 35),
+            (8, '1', 2, 3, 1, 50),
+            (9, '2', 2, 3, 1, 50),
+            (10, '1', 4, 4, 1, 30);
+            
+            INSERT INTO enrollment
+            VALUES (1, 6, 7),
+            (2, 7, 6),
+            (3, 7, 8),
+            (4, 7, 10),
+            (5, 4, 5),
+            (6, 9, 9),
+            (7, 2, 4),
+            (8, 3, 4),
+            (9, 5, 4),
+            (10, 5, 5),
+            (11, 1, 1),
+            (12, 1, 3),
+            (13, 8, 9),
+            (14, 10, 6);
+            
+            #Queries
+            -- First query:
+            SELECT fname, lname, DATE_FORMAT(dob, '%M %d, %Y') AS 'Sept Birthdays'
+            FROM student
+            WHERE MONTH(dob) = 9
+            ORDER BY lname;
+            
+            -- Second query
+            SELECT lname, fname, FLOOR(DATEDIFF('2017-01-05', dob) / 365) AS 'age', DATEDIFF('2017-01-05', dob) % 365 AS 'days',
+            CONCAT(FLOOR(DATEDIFF('2017-01-05', dob) / 365), ' Yrs, ', DATEDIFF('2017-01-05', dob) % 365, ' - Days') AS 'Years and
+            Days'
+            FROM student
+            ORDER BY dob;
+            
+            -- Third query
+            SELECT fname, lname
+            FROM student s
+            JOIN enrollment e
+            ON s.student_id = e.student_id
+            JOIN section sec
+            ON e.section_id = sec.section_id
+            WHERE faculty_id = 4
+            ORDER BY lname;
+            
+            -- Fourth query
+            SELECT faculty_fname, faculty_lname
+            FROM student s
+            JOIN enrollment e
+            ON s.student_id = e.student_id
+            JOIN section sec
+            ON e.section_id = sec.section_id
+            JOIN faculty f
+            ON sec.faculty_id = f.faculty_id
+            WHERE fname = 'Bryce' AND term_id = 1
+            ORDER BY faculty_lname;
+            
+            -- Fifth query
+            SELECT fname, lname
+            FROM student s
+            JOIN enrollment e
+            ON s.student_id = e.student_id
+            JOIN section sec
+            ON e.section_id = sec.section_id
+            JOIN course c
+            ON sec.course_id = c.course_id
+            WHERE course_title = 'Econometrics'
+            ORDER BY lname;
+            
+            -- Sixth query
+            SELECT department_code, course_num, course_title AS 'name'
+            FROM student s
+            JOIN enrollment e
+            ON s.student_id = e.student_id
+            JOIN section sec
+            ON e.section_id = sec.section_id
+            JOIN course c
+            ON sec.course_id = c.course_id
+            JOIN department d
+            ON c.department_id = d.department_id
+            WHERE fname = 'Bryce' AND term_id = 1
+            ORDER BY course_title;
+            
+            -- Seventh query
+            SELECT term_season AS 'term', term_year AS 'year', COUNT(s.student_id) AS 'Enrollment'
+            FROM student s
+            JOIN enrollment e
+            ON s.student_id = e.student_id
+            JOIN section sec
+            ON e.section_id = sec.section_id
+            JOIN term t
+            ON sec.term_id = t.term_id
+            WHERE t.term_id = 2;
+            
+            -- Eighth query
+            SELECT college_name AS 'Colleges', COUNT(course_title) AS 'Courses'
+            FROM course c
+            JOIN department d
+            ON c.department_id = d.department_id
+            JOIN college co
+            ON d.college_id = co.college_id
+            GROUP BY college_name
+            ORDER BY college_name;
+            
+            -- Nineth query
+            SELECT faculty_fname AS 'fname', faculty_lname AS 'lname', SUM(capacity) AS 'TeachingCapacity'
+            FROM section s
+            JOIN faculty f
+            ON s.faculty_id = f.faculty_id
+            WHERE term_id = 1
+            GROUP BY faculty_fname, faculty_lname
+            ORDER BY SUM(capacity);
+            
+            -- Tenth query
+            SELECT lname, fname, SUM(course_credit) AS 'Credits'
+            FROM student s
+            JOIN enrollment e
+            ON s.student_id = e.student_id
+            JOIN section sec
+            ON e.section_id = sec.section_id
+            JOIN course c
+            ON sec.course_id = c.course_id
+            WHERE term_id = 2
+            GROUP BY lname, fname
+            HAVING SUM(course_credit) > 3
+            ORDER BY SUM(course_credit) DESC;
+        </code>
+        </div>
+    </main>
+    <footer>
+        <p id="year"></p>
+    </footer>
+</body>
+</html>
